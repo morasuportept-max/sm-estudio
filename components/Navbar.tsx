@@ -49,15 +49,15 @@ export default function Navbar({
             : "border-transparent bg-transparent backdrop-blur-none"
         }`}
       >
-        <div className="flex items-center gap-2.5">
+        <a href="#hero" aria-label={`${logoText} — voltar ao topo`} className="flex items-center gap-2.5 cursor-pointer">
           <Image
             src="/images/logo.jpg"
             alt={logoText}
             width={48}
             height={48}
-            className="rounded-full"
+            className="rounded-full transition-transform duration-150 ease-standard hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] active:duration-100"
           />
-        </div>
+        </a>
         <nav className="flex flex-wrap gap-7">
           {links.map((l) => (
             <a
