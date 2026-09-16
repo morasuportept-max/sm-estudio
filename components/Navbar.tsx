@@ -52,15 +52,11 @@ export default function Navbar({
         <div className="flex items-center gap-2.5">
           <Image
             src="/images/logo.jpg"
-            alt="SM_Estúdio"
-            width={36}
-            height={36}
+            alt={logoText}
+            width={48}
+            height={48}
             className="rounded-full"
           />
-          <div className="flex flex-col leading-tight">
-            <span className="font-display text-lg font-bold text-sm-gold">{logoText}</span>
-            {subtitle && <span className="text-[10px] tracking-widest text-sm-ink-light">{subtitle}</span>}
-          </div>
         </div>
         <nav className="flex flex-wrap gap-7">
           {links.map((l) => (
