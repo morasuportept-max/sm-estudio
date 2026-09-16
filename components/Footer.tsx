@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FacebookIcon, InstagramIcon, WhatsappIcon } from "./icons";
 
 type Column = { heading: string; links: (string | { label: string; href: string })[] };
@@ -23,7 +24,10 @@ export default function Footer({
     <div id="footer" className="border-t border-sm-cream-dark">
       <div className="flex flex-wrap gap-12 px-8 py-12 pb-7">
         <div className="flex min-w-[200px] flex-col gap-2.5">
-          <span className="font-display text-lg font-bold text-sm-gold">{brand}</span>
+          <div className="flex items-center gap-2.5">
+            <Image src="/images/logo.jpg" alt={brand} width={32} height={32} className="rounded-full" />
+            <span className="font-display text-lg font-bold text-sm-gold">{brand}</span>
+          </div>
           <p className="m-0 max-w-[220px] text-sm text-sm-ink">{tagline}</p>
           <div className="mt-1.5 flex gap-2.5">
             {SOCIALS.map(({ label, href, Icon }) => (

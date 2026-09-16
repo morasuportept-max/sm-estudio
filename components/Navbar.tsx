@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Button from "./Button";
 
 type Link = { label: string; href: string };
@@ -49,6 +50,13 @@ export default function Navbar({
         }`}
       >
         <div className="flex items-center gap-2.5">
+          <Image
+            src="/images/logo.jpg"
+            alt="SM_Estúdio"
+            width={36}
+            height={36}
+            className="rounded-full"
+          />
           <div className="flex flex-col leading-tight">
             <span className="font-display text-lg font-bold text-sm-gold">{logoText}</span>
             {subtitle && <span className="text-[10px] tracking-widest text-sm-ink-light">{subtitle}</span>}
