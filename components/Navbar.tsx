@@ -77,12 +77,24 @@ export default function Navbar({
           />
         </a>
 
+        <nav className="hidden flex-wrap gap-7 md:flex">
+          {links.map((l) => (
+            <a
+              key={l.href + l.label}
+              href={l.href}
+              className="whitespace-nowrap text-sm text-sm-ink no-underline transition-colors hover:text-sm-gold"
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
         <div className="flex items-center gap-3">
           <Button variant="dark" size="sm" icon="none" onClick={onCtaClick}>
             {ctaLabel}
           </Button>
 
-          <div ref={menuRef} className="relative">
+          <div ref={menuRef} className="relative md:hidden">
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
