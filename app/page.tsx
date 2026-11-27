@@ -1,309 +1,391 @@
-"use client";
+import { Clock, MapPin, Moon, Sprout, Users, Wind } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { InstagramIcon, WhatsappIcon } from "@/components/icons";
+import { Marquee } from "@/components/site/Marquee";
+import { Reveal } from "@/components/site/Reveal";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SingingBowl } from "@/components/visuals/SingingBowl";
+import { Sunflower, SunMark } from "@/components/visuals/Sunflower";
+import { FAQS, OFFERINGS, PRINCIPLES, PROGRAMS, STUDIO, WEEK } from "@/lib/site-content";
+import { cn } from "@/lib/utils";
 
-import { useState } from "react";
-import Image from "next/image";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Button from "@/components/Button";
-import Badge from "@/components/Badge";
-import SectionEyebrow from "@/components/SectionEyebrow";
-import ProgramCard from "@/components/ProgramCard";
-import WhyTrain from "@/components/WhyTrain";
-import Schedule from "@/components/Schedule";
-import TestimonialCarousel from "@/components/TestimonialCarousel";
-import CTABanner from "@/components/CTABanner";
-import Accordion from "@/components/Accordion";
-import LocationCard from "@/components/LocationCard";
-import Modal from "@/components/Modal";
-import Reveal from "@/components/Reveal";
-import { DAYS, SCHEDULE, FEATURES, FAQS, TESTIMONIALS, PROGRAMS, type Program } from "@/lib/mock-data";
+const MAPS_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(STUDIO.mapsQuery)}&output=embed`;
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO.mapsQuery)}`;
 
-function TagRow({ tags }: { tags: string[] }) {
+function BookButton({ variant = "default", size = "default", className }: {
+  variant?: "default" | "sun" | "light";
+  size?: "default" | "lg";
+  className?: string;
+}) {
   return (
-    <div className="flex flex-wrap gap-3">
-      {tags.map((t) => (
-        <span key={t} className="rounded-pill border border-sm-cream-dark px-4 py-2 text-sm text-sm-ink">
-          {t}
-        </span>
-      ))}
-    </div>
+    <Button asChild variant={variant} size={size} className={className}>
+      <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer">
+        Marcar aula
+      </a>
+    </Button>
   );
 }
 
-function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-}
+const PRINCIPLE_STYLE = [
+  { cell: "md:col-span-4 bg-sun text-sun-foreground min-h-[260px]", body: "text-sun-foreground/85", Icon: null },
+  { cell: "md:col-span-2 bg-sage text-sage-foreground", body: "text-sage-foreground/80", Icon: Wind },
+  { cell: "md:col-span-2 border bg-card", body: "text-muted-foreground", Icon: Users },
+  { cell: "md:col-span-2 bg-moss text-moss-foreground", body: "text-moss-foreground/80", Icon: Sprout },
+  {
+    cell: "md:col-span-2 border bg-card bg-[radial-gradient(hsl(var(--sun)/0.28)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
+    body: "text-muted-foreground",
+    Icon: Moon,
+  },
+] as const;
 
 export default function HomePage() {
-  const [activeProgram, setActiveProgram] = useState<Program | null>(null);
-
   return (
-    <div data-theme="yoga" className="bg-sm-cream">
-      <Navbar
-        logoText="SM_Estúdio"
-        subtitle="YOGA · PILATES · YOGA KIDS"
-        links={[
-          { label: "Aulas", href: "#aulas" },
-          { label: "A Nossa Essência", href: "#our-story" },
-          { label: "Horários", href: "#schedule" },
-          { label: "Contacto", href: "#contact" },
-        ]}
-        ctaLabel="Marcar Aula"
-        onCtaClick={() => scrollTo("schedule")}
-      />
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground"
+      >
+        Saltar para o conteúdo
+      </a>
+      <SiteHeader />
 
-      <section id="hero" className="scroll-mt-24 grid grid-cols-1 items-center gap-8 px-6 py-16 md:grid-cols-2 md:px-12 md:py-16">
-        <div>
-          <Reveal eager delay={0} y={16}>
-            <Badge variant="offer" level="ÁGUAS SANTAS">
-              Estúdio de Yoga e Pilates em Águas Santas, Maia
-            </Badge>
-          </Reveal>
-          <Reveal eager delay={120} y={22}>
-            <h1 className="my-6 font-display text-4xl font-extrabold leading-tight md:text-6xl">
-              Movimento que Equilibra.
-              <br />
-              Respiração que <span className="text-sm-gold">Transforma</span>.
-            </h1>
-          </Reveal>
-          <Reveal eager delay={240} y={20}>
-            <p className="max-w-lg text-lg text-sm-ink">
-              Yoga, Pilates e Yoga Kids num espaço pensado para desacelerares, fortaleceres o corpo e voltares à tua
-              respiração. Meditação, workshops e aulas abertas de Yoga Nidra ao longo do ano.
-            </p>
-          </Reveal>
-          <Reveal eager delay={360} y={16}>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <Button variant="primary" onClick={() => scrollTo("aulas")}>
-                Descobrir as Aulas
-              </Button>
-              <Button variant="link" onClick={() => scrollTo("schedule")}>
-                Marcar a Minha Primeira Aula
-              </Button>
-            </div>
-          </Reveal>
-        </div>
-        <Reveal eager delay={180} y={0}>
-          <div className="aspect-[4/3] rounded-lg bg-sm-cream-dark" />
-        </Reveal>
-      </section>
-
-      <section id="our-story" className="scroll-mt-24 grid grid-cols-1 items-center gap-10 px-6 py-8 pb-16 md:grid-cols-2 md:px-12">
-        <Reveal y={40} className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sm-cream-dark">
-          <Image
-            src="/images/foto2.png"
-            alt="Simone Melgaço em meditação com taça tibetana no SM_Estúdio"
-            fill
-            className="object-cover object-top"
-            sizes="(min-width: 768px) 50vw, 100vw"
-          />
-        </Reveal>
-        <div>
-          <Reveal>
-            <SectionEyebrow icon="◈">A Nossa Essência</SectionEyebrow>
-          </Reveal>
-          <Reveal delay={80}>
-            <h2 className="my-5 font-display text-4xl font-extrabold">
-              Corpo & Mente.
-              <br />
-              Um só Movimento.
-            </h2>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mb-4 max-w-lg leading-relaxed text-sm-ink">
-              O SM_Estúdio nasce em Águas Santas para juntar Yoga e Pilates no mesmo espaço. O Pilates fortalece o
-              centro, melhora a postura e a coordenação, e o Yoga promove relaxamento, flexibilidade e foco. Duas
-              práticas com um só objetivo: ligar o corpo, a mente e as emoções.
-            </p>
-          </Reveal>
-          <Reveal delay={220}>
-            <p className="max-w-lg leading-relaxed text-sm-ink">
-              Turmas pequenas e vagas limitadas, para que cada aula seja acompanhada de perto, dos mais novos no
-              Yoga Kids aos momentos de relaxamento profundo no Yoga Nidra.
-            </p>
-          </Reveal>
-          <Reveal delay={280}>
-            <div className="my-6">
-              <TagRow tags={["Yoga", "Pilates", "Yoga Kids", "Meditação", "Workshops"]} />
-            </div>
-          </Reveal>
-          <Reveal delay={340}>
-            <Button variant="link" onClick={() => scrollTo("contact")}>
-              Entra em Contacto
-            </Button>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="aulas" className="scroll-mt-24 px-6 pb-16 md:px-12">
-        <Reveal>
-          <SectionEyebrow icon="☀">Aulas</SectionEyebrow>
-        </Reveal>
-        <Reveal delay={80}>
-          <h2 className="my-5 mb-8 font-display text-4xl font-extrabold">Encontra o teu Caminho</h2>
-        </Reveal>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PROGRAMS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 100}>
-              <ProgramCard title={p.title} onClick={() => setActiveProgram(p)} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <Modal open={!!activeProgram} onClose={() => setActiveProgram(null)}>
-        {activeProgram && (
-          <>
-            <span className="text-xs font-semibold uppercase tracking-wide text-sm-gold">Aula</span>
-            <h3 className="my-3 font-display text-2xl font-extrabold text-sm-ink">{activeProgram.title}</h3>
-            <div className="flex flex-col gap-4 text-sm leading-relaxed text-sm-ink">
-              <div>
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-sm-ink-light">O que é</span>
-                <p className="m-0">{activeProgram.whatIs}</p>
-              </div>
-              <div>
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-sm-ink-light">Para quem é</span>
-                <p className="m-0">{activeProgram.forWho}</p>
-              </div>
-              <div>
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-sm-ink-light">Horário</span>
-                <p className="m-0">{activeProgram.schedule}</p>
+      <main id="main">
+        {/* Hero */}
+        <section id="hero" className="scroll-mt-24">
+          <div className="container grid items-center gap-10 pb-16 pt-10 md:pt-14 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:py-12">
+            <div className="flex flex-col items-start">
+              <p className="flex items-center gap-2 text-sm font-semibold text-sun-ink">
+                <MapPin aria-hidden="true" className="size-4" strokeWidth={2} />
+                Águas Santas, Maia
+              </p>
+              <h1 className="mt-6 text-[clamp(2.35rem,4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+                Movimento que equilibra.
+                <br />
+                Respiração que <span className="text-sun-ink">transforma</span>.
+              </h1>
+              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
+                Yoga, Pilates e Yoga Kids em turmas pequenas, num estúdio pensado para desacelerares e voltares à tua
+                respiração.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <BookButton size="lg" />
+                <Button asChild variant="outline" size="lg">
+                  <a href="#schedule">Ver horários</a>
+                </Button>
               </div>
             </div>
-            <Button
-              variant="primary"
-              className="mt-6"
-              onClick={() => {
-                setActiveProgram(null);
-                scrollTo("contact");
-              }}
-            >
-              Marcar Aula
-            </Button>
-          </>
-        )}
-      </Modal>
 
-      <WhyTrain features={FEATURES} />
-
-      <section id="schedule" className="scroll-mt-24 px-6 pb-16 md:px-12">
-        <Reveal>
-          <SectionEyebrow icon="◷">Horários</SectionEyebrow>
-        </Reveal>
-        <Reveal delay={80}>
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="my-5 font-display text-3xl font-extrabold">A Semana no Estúdio</h2>
-            <Button variant="link" onClick={() => scrollTo("contact")}>
-              Encontra o teu momento de pausa
-            </Button>
+            <div className="relative mx-auto w-full max-w-[380px] md:max-w-[480px] lg:max-w-[560px]">
+              <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-sage/70 blur-2xl" />
+              <Sunflower
+                className="relative w-full"
+                ringId="hero-ring"
+                ringText="YOGA | PILATES | BEM-ESTAR | YOGA | PILATES | BEM-ESTAR |"
+              />
+            </div>
           </div>
-        </Reveal>
-        <Reveal delay={140}>
-          <Schedule days={DAYS} schedule={SCHEDULE} />
-        </Reveal>
-      </section>
+        </section>
 
-      <section id="testimonials" className="scroll-mt-24 px-6 pb-16 md:px-12">
-        <Reveal>
-          <SectionEyebrow icon="⌂">Vozes da Comunidade</SectionEyebrow>
-        </Reveal>
-        <Reveal delay={80}>
-          <h2 className="my-5 mb-8 font-display text-4xl font-extrabold">O que o corpo sente, as palavras dizem.</h2>
-        </Reveal>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_1.4fr]">
-          <Reveal delay={0} className="h-full">
-            <CTABanner
-              variant="inline"
-              eyebrow="Vagas Limitadas"
-              title="Turmas pequenas, máximo 10 alunos por aula. Reserva o teu lugar."
-              ctaLabel="Marcar a Minha Aula"
-              onClick={() => scrollTo("contact")}
-              className="h-full"
-            />
-          </Reveal>
-          <Reveal delay={120}>
-            <TestimonialCarousel items={TESTIMONIALS} />
-          </Reveal>
-        </div>
-      </section>
+        <Marquee items={OFFERINGS} />
 
-      <section id="cta" className="scroll-mt-24 px-6 pb-16 md:px-12">
-        <Reveal y={36}>
-          <CTABanner
-            variant="panel"
-            eyebrow="O Convite"
-            title="Pronta/o para voltares a ti?"
-            description="Não precisas de experiência nem de seres flexível, só de apareceres. Fala connosco por WhatsApp ou Instagram e escolhe a tua aula."
-            ctaLabel="Marcar a Minha Aula"
-            onClick={() => scrollTo("contact")}
-          />
-        </Reveal>
-      </section>
+        {/* Sobre: the code-built visual that replaces the photo */}
+        <section id="our-story" className="scroll-mt-24">
+          <div className="container grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
+            <Reveal>
+              <figure className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-2xl bg-moss">
+                <SingingBowl gradientId="bowl" className="absolute inset-0 size-full" />
+                <div className="absolute left-7 top-7 flex items-center gap-2 text-moss-foreground/75">
+                  <SunMark className="size-5 text-sun" />
+                  <span className="text-sm font-semibold">{STUDIO.name}</span>
+                </div>
+                <figcaption className="absolute inset-x-0 bottom-0 p-7 md:p-9">
+                  <span className="block font-display text-3xl font-semibold tracking-tight text-moss-foreground md:text-4xl">
+                    {STUDIO.teacher}
+                  </span>
+                  <span className="mt-2 block text-sm font-semibold text-sun">Yoga | Pilates | Bem-estar</span>
+                </figcaption>
+              </figure>
+            </Reveal>
 
-      <section id="faq" className="scroll-mt-24 px-6 pb-16 md:px-12">
-        <div className="mx-auto max-w-2xl text-center">
-          <Reveal>
-            <SectionEyebrow icon="?">Perguntas Frequentes</SectionEyebrow>
-          </Reveal>
-          <Reveal delay={80}>
-            <h2 className="my-5 mb-10 font-display text-4xl font-extrabold">Tudo o que precisas de saber</h2>
-          </Reveal>
-        </div>
-        <Reveal delay={140} className="mx-auto max-w-2xl text-left">
-          <Accordion items={FAQS} />
-        </Reveal>
-      </section>
+            <div className="flex flex-col items-start">
+              <Reveal>
+                <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.025em] md:text-5xl">
+                  Corpo e mente.
+                  <br />
+                  Um só movimento.
+                </h2>
+              </Reveal>
+              <Reveal delay={80} className="mt-7 flex max-w-[58ch] flex-col gap-4 text-lg leading-relaxed text-muted-foreground">
+                <p>
+                  O SM_Estúdio nasce em Águas Santas para juntar Yoga e Pilates no mesmo espaço. O Pilates fortalece o
+                  centro, melhora a postura e a coordenação, e o Yoga promove relaxamento, flexibilidade e foco. Duas
+                  práticas com um só objetivo: ligar o corpo, a mente e as emoções.
+                </p>
+                <p>
+                  Turmas pequenas e vagas limitadas, para que cada aula seja acompanhada de perto, dos mais novos no Yoga
+                  Kids aos momentos de relaxamento profundo no Yoga Nidra. Ao longo do ano há também meditação, workshops
+                  e aulas abertas de Yoga Nidra.
+                </p>
+              </Reveal>
+              <Reveal delay={140} className="mt-8">
+                <ul className="flex flex-wrap gap-2" aria-label="Práticas no estúdio">
+                  {["Yoga", "Pilates", "Yoga Kids", "Meditação", "Workshops"].map((t) => (
+                    <li key={t}>
+                      <Badge variant="outline">{t}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+          </div>
+        </section>
 
-      <section id="contact" className="scroll-mt-24 px-6 pb-16 md:px-12">
-        <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-2">
-          <Reveal y={32}>
-            <LocationCard />
-          </Reveal>
-          <Reveal delay={120} y={32}>
-            <div className="flex h-full flex-col justify-between gap-6 rounded-lg bg-sm-gold p-8 text-white">
-              <div>
-                <span className="text-xs font-semibold tracking-wide text-white/80">CONTACTOS</span>
-                <h3 className="my-3 mb-5 font-display text-2xl font-extrabold leading-tight">Vem Como És.</h3>
-                <div className="flex flex-col gap-2.5 text-sm">
-                  <span>Praceta Jaime Cortesão, 116 - Loja 11, Águas Santas, Maia 4425-101</span>
-                  <span>WhatsApp: 915 964 238</span>
-                  <span>Instagram: @estudio.simonemelgaco</span>
+        {/* Aulas */}
+        <section id="aulas" className="scroll-mt-24 bg-card/60">
+          <div className="container py-20 md:py-28">
+            <Reveal>
+              <h2 className="text-4xl font-semibold tracking-[-0.025em] md:text-5xl">Encontra o teu caminho</h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <Tabs defaultValue={PROGRAMS[0].id} className="mt-10">
+                <div className="-mx-5 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
+                  <TabsList aria-label="Escolhe uma aula">
+                    {PROGRAMS.map((p) => (
+                      <TabsTrigger key={p.id} value={p.id}>
+                        {p.title}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </div>
+                {PROGRAMS.map((p) => (
+                  <TabsContent key={p.id} value={p.id}>
+                    <div className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
+                      <Card className="bg-background">
+                        <CardHeader>
+                          <CardTitle className="text-3xl md:text-4xl">
+                            <h3>{p.title}</h3>
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="grid gap-8 sm:grid-cols-2">
+                          <div>
+                            <h4 className="text-sm font-semibold text-sun-ink">O que é</h4>
+                            <p className="mt-2 leading-relaxed">{p.whatIs}</p>
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-semibold text-sun-ink">Para quem é</h4>
+                            <p className="mt-2 leading-relaxed">{p.forWho}</p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                      <div className="flex flex-col justify-between gap-8 rounded-xl bg-moss p-7 text-moss-foreground">
+                        <div>
+                          <p className="flex items-center gap-2 text-sm font-semibold text-sun">
+                            <Clock aria-hidden="true" className="size-4" strokeWidth={2} />
+                            Horário
+                          </p>
+                          <p className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight">{p.schedule}</p>
+                        </div>
+                        <BookButton variant="light" className="self-start" />
+                      </div>
+                    </div>
+                  </TabsContent>
+                ))}
+              </Tabs>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Filosofia */}
+        <section id="filosofia" className="scroll-mt-24">
+          <div className="container py-20 md:py-28">
+            <Reveal className="max-w-2xl">
+              <h2 className="text-4xl font-semibold tracking-[-0.025em] md:text-5xl">A nossa filosofia</h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Cinco princípios orientam cada aula e cada pessoa que atravessa a nossa porta.
+              </p>
+            </Reveal>
+            <ul className="mt-12 grid gap-4 md:grid-cols-6">
+              {PRINCIPLES.map((p, n) => {
+                const s = PRINCIPLE_STYLE[n];
+                const Icon = s.Icon;
+                return (
+                  <li key={p.title} className={cn("relative overflow-hidden rounded-xl", s.cell)}>
+                    <Reveal delay={n * 70} className="flex h-full flex-col justify-end gap-3 p-7 md:p-8">
+                      {Icon ? (
+                        <Icon aria-hidden="true" strokeWidth={1.5} className="mb-auto size-7 opacity-80" />
+                      ) : (
+                        <SunMark className="pointer-events-none absolute -right-10 -top-10 size-56 text-sun-foreground/15 md:size-72" />
+                      )}
+                      <h3
+                        className={cn(
+                          "relative mt-10 font-semibold tracking-tight",
+                          n === 0 ? "text-3xl md:text-4xl" : "text-2xl",
+                        )}
+                      >
+                        {p.title}
+                      </h3>
+                      <p className={cn("relative max-w-[44ch] leading-relaxed", s.body)}>{p.description}</p>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* Horários */}
+        <section id="schedule" className="scroll-mt-24 bg-card/60">
+          <div className="container py-20 md:py-28">
+            <Reveal className="max-w-2xl">
+              <p className="text-sm font-semibold text-sun-ink">Horários</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-[-0.025em] md:text-5xl">A semana no estúdio</h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Todas as aulas com {STUDIO.teacher}, abertas a todos os níveis. Turmas com no máximo 10 alunos.
+              </p>
+            </Reveal>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {WEEK.map((d, n) => (
+                <Reveal key={d.day} delay={n * 70}>
+                  <Card className="h-full bg-background">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-2xl">
+                        <h3>{d.day}</h3>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="flex flex-col">
+                        {d.classes.map((c, k) => (
+                          <li key={c.time + c.course}>
+                            {k > 0 && <Separator className="my-3" />}
+                            <div className="flex items-baseline justify-between gap-4">
+                              <span className="font-display text-xl font-medium tabular-nums tracking-tight">
+                                {c.time}
+                              </span>
+                              <span className="text-right text-muted-foreground">{c.course}</span>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-muted-foreground">Sexta a domingo: sem aulas marcadas.</p>
+              <BookButton />
+            </div>
+          </div>
+        </section>
+
+        {/* Convite */}
+        <section id="cta" className="scroll-mt-24">
+          <div className="container py-20 md:py-28">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-2xl bg-moss px-7 py-14 text-moss-foreground md:px-16 md:py-20">
+                <SunMark className="pointer-events-none absolute -bottom-24 -right-20 size-[22rem] text-sun/20 md:-bottom-32 md:-right-16 md:size-[30rem]" />
+                <div className="relative max-w-xl">
+                  <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.025em] md:text-5xl">
+                    Pronta/o para voltares a ti?
+                  </h2>
+                  <p className="mt-5 text-lg leading-relaxed text-moss-foreground/80">
+                    Não precisas de experiência nem de seres flexível, só de apareceres. Fala connosco por WhatsApp ou
+                    Instagram e escolhe a tua aula.
+                  </p>
+                  <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <BookButton variant="sun" size="lg" />
+                    <p className="text-sm text-moss-foreground/75">Turmas pequenas, máximo 10 alunos por aula.</p>
+                  </div>
                 </div>
               </div>
-              <a
-                href="https://wa.me/351915964238"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="self-start cursor-pointer rounded-pill bg-black px-6 py-3.5 text-sm font-semibold text-white no-underline transition-transform duration-150 ease-standard hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] active:duration-100"
-              >
-                Marcar por WhatsApp
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            </Reveal>
+          </div>
+        </section>
 
-      <Footer
-        brand="SM_Estúdio"
-        tagline="Yoga, Pilates e Yoga Kids em Águas Santas, Maia. Movimento que equilibra, respiração que transforma."
-        copyright="© 2026 SM_Estúdio. Todos os direitos reservados."
-        columns={[
-          {
-            heading: "Navegação",
-            links: [
-              { label: "Início", href: "#hero" },
-              { label: "A Nossa Essência", href: "#our-story" },
-              { label: "Aulas", href: "#aulas" },
-              { label: "Horários", href: "#schedule" },
-              { label: "Contacto", href: "#contact" },
-            ],
-          },
-          {
-            heading: "Contacto",
-            links: ["Praceta Jaime Cortesão, 116 - Loja 11, Águas Santas, Maia", "WhatsApp: 915 964 238", "Instagram: @estudio.simonemelgaco"],
-          },
-        ]}
-      />
-    </div>
+        {/* FAQ */}
+        <section id="faq" className="scroll-mt-24">
+          <div className="container grid gap-10 pb-20 md:pb-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <h2 className="text-4xl font-semibold tracking-[-0.025em] md:text-5xl">Perguntas frequentes</h2>
+              <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
+                Tudo o que precisas de saber antes da primeira aula.
+              </p>
+            </Reveal>
+            <Reveal delay={80}>
+              <Accordion type="single" collapsible defaultValue="faq-0" className="border-t">
+                {FAQS.map((f, n) => (
+                  <AccordionItem key={f.question} value={`faq-${n}`}>
+                    <AccordionTrigger>{f.question}</AccordionTrigger>
+                    <AccordionContent>{f.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Contacto */}
+        <section id="contact" className="scroll-mt-24 border-t bg-card/60">
+          <div className="container grid gap-10 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <Reveal className="flex flex-col items-start">
+              <p className="text-sm font-semibold text-sun-ink">Contactos</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-[-0.025em] md:text-5xl">Vem como és.</h2>
+              <ul className="mt-10 flex w-full flex-col gap-6">
+                <li className="flex gap-4">
+                  <MapPin aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-6 shrink-0 text-sun-ink" />
+                  <div>
+                    <p className="text-lg">
+                      {STUDIO.address}
+                      <br />
+                      {STUDIO.locality} {STUDIO.postalCode}
+                    </p>
+                    <a
+                      href={MAPS_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex min-h-11 items-center font-semibold text-sun-ink underline decoration-sun/50 underline-offset-[6px] hover:decoration-sun-ink"
+                    >
+                      Ver localização
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-center gap-4">
+                  <WhatsappIcon aria-hidden="true" className="size-6 shrink-0 text-sun-ink" />
+                  <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-sun-ink">
+                    WhatsApp: {STUDIO.whatsappDisplay}
+                  </a>
+                </li>
+                <li className="flex items-center gap-4">
+                  <InstagramIcon aria-hidden="true" className="size-6 shrink-0 text-sun-ink" />
+                  <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-sun-ink">
+                    Instagram: {STUDIO.instagramHandle}
+                  </a>
+                </li>
+              </ul>
+              <BookButton size="lg" className="mt-10" />
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-muted lg:aspect-auto lg:h-full lg:min-h-[440px]">
+                <iframe
+                  src={MAPS_EMBED}
+                  className="absolute inset-0 size-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Localização do SM_Estúdio no mapa"
+                />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </>
   );
 }

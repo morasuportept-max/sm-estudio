@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "600", "700", "800"] });
-const display = Inter({ subsets: ["latin"], variable: "--font-display", weight: ["500", "600", "700", "800"] });
+const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  axes: ["opsz"],
+  display: "swap",
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sm-estudio.vercel.app";
 const TITLE = "SM_Estúdio - Yoga, Pilates e Yoga Kids em Águas Santas, Maia";
@@ -29,10 +34,22 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F0EFE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#131711" },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt">
-      <body className={`${sans.variable} ${display.variable}`}>{children}</body>
+    <html lang="pt-PT" className={`${sans.variable} ${display.variable}`}>
+      <body>
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

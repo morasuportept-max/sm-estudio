@@ -1,45 +1,85 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
+
+// Tokens live in app/globals.css as HSL channels so Tailwind can apply alpha.
+const token = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
+  darkMode: "media",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
+    container: {
+      center: true,
+      padding: { DEFAULT: "1.25rem", md: "2rem", lg: "3rem" },
+      screens: { "2xl": "1320px" },
+    },
     extend: {
       colors: {
-        sm: {
-          gold: "#C9973E",
-          "gold-dark": "#A6791F",
-          "gold-light": "#E9CD86",
-          ink: "#2A1D10",
-          "ink-light": "#4A3823",
-          cream: "#FBF5E7",
-          "cream-dark": "#EEE0BE",
-        },
+        background: token("background"),
+        foreground: token("foreground"),
+        card: { DEFAULT: token("card"), foreground: token("card-foreground") },
+        popover: { DEFAULT: token("popover"), foreground: token("popover-foreground") },
+        primary: { DEFAULT: token("primary"), foreground: token("primary-foreground") },
+        secondary: { DEFAULT: token("secondary"), foreground: token("secondary-foreground") },
+        muted: { DEFAULT: token("muted"), foreground: token("muted-foreground") },
+        accent: { DEFAULT: token("accent"), foreground: token("accent-foreground") },
+        destructive: { DEFAULT: token("destructive"), foreground: token("destructive-foreground") },
+        border: token("border"),
+        input: token("input"),
+        ring: token("ring"),
+        // Brand: the sunflower ochre from the SM_Estúdio logo.
+        sun: { DEFAULT: token("sun"), foreground: token("sun-foreground"), ink: token("sun-ink") },
+        // Deep olive panels.
+        moss: { DEFAULT: token("moss"), foreground: token("moss-foreground"), soft: token("moss-soft") },
+        sage: { DEFAULT: token("sage"), foreground: token("sage-foreground") },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
-        display: ["var(--font-display)"],
-      },
-      fontSize: {
-        "4xl": "2.5rem",
-        "5xl": "3.5rem",
-        "6xl": "4.5rem",
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {
-        sm: "6px",
-        md: "10px",
-        lg: "16px",
-        pill: "999px",
-      },
-      boxShadow: {
-        sm: "0 1px 2px rgba(0,0,0,.04)",
-        md: "0 8px 24px rgba(0,0,0,.06)",
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 6px)",
+        sm: "calc(var(--radius) - 10px)",
+        xl: "calc(var(--radius) + 8px)",
+        "2xl": "calc(var(--radius) + 16px)",
       },
       transitionTimingFunction: {
-        standard: "cubic-bezier(.4,0,.2,1)",
+        calm: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "spin-slow": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+        ripple: {
+          "0%": { opacity: "0", transform: "scale(0.35)" },
+          "15%": { opacity: "0.9" },
+          "100%": { opacity: "0", transform: "scale(1)" },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "spin-slow": "spin-slow 140s linear infinite",
+        ripple: "ripple 6s cubic-bezier(0.16, 1, 0.3, 1) infinite",
+        marquee: "marquee 50s linear infinite",
       },
     },
   },
-  plugins: [],
+  plugins: [animate],
 };
 
 export default config;
