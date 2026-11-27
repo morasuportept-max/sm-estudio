@@ -1,4 +1,4 @@
-import { Clock, MapPin, Moon, Sprout, Users, Wind } from "lucide-react";
+import { Clock, MapPin, Moon, Quote, Sprout, Users, Wind } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,8 +10,17 @@ import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SingingBowl } from "@/components/visuals/SingingBowl";
-import { Sunflower, SunMark } from "@/components/visuals/Sunflower";
-import { FAQS, OFFERINGS, PRINCIPLES, PROGRAMS, STUDIO, WEEK } from "@/lib/site-content";
+import { Lotus, LotusMark } from "@/components/visuals/Lotus";
+import {
+  FAQS,
+  OFFERINGS,
+  PRINCIPLES,
+  PROGRAMS,
+  SCHEDULE_NOTE,
+  STUDIO,
+  TESTIMONIALS,
+  WEEK,
+} from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 const MAPS_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(STUDIO.mapsQuery)}&output=embed`;
@@ -40,7 +49,7 @@ const PRINCIPLE_STYLE = [
   { cell: "md:col-span-2 border bg-card", Icon: Moon },
 ] as const;
 
-const EYEBROW = "text-xs font-medium uppercase tracking-[0.2em] text-sun-ink";
+const EYEBROW = "text-xs font-medium uppercase tracking-[0.2em] text-gold-ink";
 const H2 = "text-[2.6rem] font-normal leading-[1.05] tracking-[-0.01em] md:text-6xl";
 
 export default function HomePage() {
@@ -57,20 +66,20 @@ export default function HomePage() {
       <main id="main">
         {/* Hero */}
         <section id="hero" className="scroll-mt-24">
-          <div className="container grid items-center gap-16 pb-24 pt-16 md:pb-32 md:pt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20 lg:py-36">
+          <div className="container grid items-center gap-12 pb-20 pt-14 md:gap-16 md:pb-32 md:pt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20 lg:py-36">
             <div className="flex flex-col items-start">
               <p className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                <MapPin aria-hidden="true" className="size-3.5 text-sun-ink" strokeWidth={1.5} />
-                Águas Santas, Maia
+                <MapPin aria-hidden="true" className="size-3.5 text-gold-ink" strokeWidth={1.5} />
+                {STUDIO.locality}
               </p>
               <h1 className="mt-8 text-[clamp(2.9rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.015em]">
-                Movimento que equilibra.
+                Abranda o ritmo.
                 <br />
-                Respiração que <em className="text-primary">transforma</em>.
+                Encontra a tua <em className="text-primary">respiração</em>.
               </h1>
               <p className="mt-8 max-w-[44ch] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
-                Yoga, Pilates e Yoga Kids em turmas pequenas, num estúdio pensado para desacelerares e voltares à tua
-                respiração.
+                Yoga, Pilates e relaxamento em turmas pequenas, num estúdio luminoso pensado para desacelerares e
+                cuidares de ti.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <BookButton size="lg" />
@@ -80,18 +89,18 @@ export default function HomePage() {
               </div>
             </div>
 
-            <Reveal delay={120} className="mx-auto w-full max-w-[260px] md:max-w-[320px] lg:max-w-[360px]">
-              <Sunflower className="w-full" />
+            <Reveal delay={120} className="mx-auto w-full max-w-[200px] md:max-w-[300px] lg:max-w-[360px]">
+              <Lotus className="w-full" />
             </Reveal>
           </div>
         </section>
 
         {/* What happens in the studio: one still line, no motion */}
         <section aria-label="O que acontece no estúdio" className="border-y border-border/70">
-          <ul className="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-7 text-sm uppercase tracking-[0.18em] text-muted-foreground md:gap-x-10">
+          <ul className="container flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-7 text-xs uppercase tracking-[0.18em] text-muted-foreground md:gap-x-10 md:text-sm">
             {OFFERINGS.map((item, n) => (
-              <li key={item} className="flex items-center gap-6 md:gap-10">
-                {n > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-sun" />}
+              <li key={item} className="flex items-center gap-10">
+                {n > 0 && <span aria-hidden="true" className="hidden size-1 rounded-full bg-gold md:block" />}
                 {item}
               </li>
             ))}
@@ -107,7 +116,7 @@ export default function HomePage() {
                 <figcaption className="mt-6">
                   <span className="block font-display text-3xl md:text-4xl">{STUDIO.teacher}</span>
                   <span className="mt-2 block text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                    Yoga | Pilates | Bem-estar
+                    {STUDIO.tagline}
                   </span>
                 </figcaption>
               </figure>
@@ -117,21 +126,21 @@ export default function HomePage() {
               <Reveal>
                 <p className={EYEBROW}>{STUDIO.name}</p>
                 <h2 className={cn("mt-4", H2)}>
-                  Corpo e mente.
+                  Corpo e mente,
                   <br />
-                  Um só movimento.
+                  ao mesmo ritmo.
                 </h2>
               </Reveal>
               <Reveal delay={80} className="mt-8 flex max-w-[56ch] flex-col gap-4 text-lg leading-relaxed text-muted-foreground">
                 <p>
-                  O SM_Estúdio nasce em Águas Santas para juntar Yoga e Pilates no mesmo espaço. O Pilates fortalece o
-                  centro, melhora a postura e a coordenação, e o Yoga promove relaxamento, flexibilidade e foco. Duas
-                  práticas com um só objetivo: ligar o corpo, a mente e as emoções.
+                  O {STUDIO.name} junta Yoga e Pilates no mesmo espaço. O Pilates fortalece o centro e melhora a
+                  postura; o Yoga traz relaxamento, flexibilidade e foco. Duas práticas com o mesmo objetivo: ligar
+                  corpo, mente e respiração.
                 </p>
                 <p>
-                  Turmas pequenas e vagas limitadas, para que cada aula seja acompanhada de perto, dos mais novos no Yoga
-                  Kids aos momentos de relaxamento profundo no Yoga Nidra. Ao longo do ano há também meditação, workshops
-                  e aulas abertas de Yoga Nidra.
+                  Turmas pequenas e vagas limitadas, para que cada pessoa seja acompanhada de perto, das crianças no
+                  Yoga Kids a quem procura apenas uma hora de calma no fim do dia. Ao longo do ano há também workshops e
+                  sessões de meditação.
                 </p>
               </Reveal>
               <Reveal delay={140} className="mt-8">
@@ -221,7 +230,7 @@ export default function HomePage() {
                       {Icon ? (
                         <Icon aria-hidden="true" strokeWidth={1.25} className="mb-auto size-6 text-primary" />
                       ) : (
-                        <SunMark className="pointer-events-none absolute -right-6 -top-6 size-40 text-clay-line/60 md:size-52" />
+                        <LotusMark className="pointer-events-none absolute -right-4 -top-4 size-28 text-clay-line/60 md:size-52" />
                       )}
                       <h3 className={cn("relative mt-10", n === 0 ? "text-4xl md:text-5xl" : "text-3xl")}>{p.title}</h3>
                       <p className="relative max-w-[44ch] leading-relaxed text-muted-foreground">{p.description}</p>
@@ -240,7 +249,8 @@ export default function HomePage() {
               <p className={EYEBROW}>Horários</p>
               <h2 className={cn("mt-4", H2)}>A semana no estúdio</h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Todas as aulas com {STUDIO.teacher}, abertas a todos os níveis. Turmas com no máximo 10 alunos.
+                Todas as aulas com {STUDIO.teacher}, abertas a todos os níveis. Turmas com no máximo{" "}
+                {STUDIO.maxClassSize} alunos.
               </p>
             </Reveal>
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -258,7 +268,7 @@ export default function HomePage() {
                           <li key={c.time + c.course}>
                             {k > 0 && <Separator className="my-3" />}
                             <div className="flex items-baseline justify-between gap-4">
-                              <span className="font-display text-2xl tabular-nums">
+                              <span className="font-display text-2xl lining-nums tabular-nums">
                                 {c.time}
                               </span>
                               <span className="text-right text-muted-foreground">{c.course}</span>
@@ -272,18 +282,43 @@ export default function HomePage() {
               ))}
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-muted-foreground">Sexta a domingo: sem aulas marcadas.</p>
+              <p className="text-muted-foreground">{SCHEDULE_NOTE}</p>
               <BookButton />
             </div>
           </div>
         </section>
 
+        {/* Testemunhos (template entries in lib/site-content.ts) */}
+        <section id="testemunhos" className="scroll-mt-24">
+          <div className="container py-24 md:py-36">
+            <Reveal className="max-w-2xl">
+              <p className={EYEBROW}>Testemunhos</p>
+              <h2 className={cn("mt-4", H2)}>O que dizem os alunos</h2>
+            </Reveal>
+            <ul className="mt-14 grid gap-5 md:grid-cols-3">
+              {TESTIMONIALS.map((t, n) => (
+                <li key={t.name}>
+                  <Reveal delay={n * 60} className="h-full">
+                    <figure className="flex h-full flex-col gap-8 rounded-xl border bg-card p-8">
+                      <Quote aria-hidden="true" strokeWidth={1.25} className="size-6 text-gold" />
+                      <blockquote className="font-display text-2xl leading-snug">{t.quote}</blockquote>
+                      <figcaption className="mt-auto text-sm text-muted-foreground">
+                        <span className="font-medium text-foreground">{t.name}</span> · {t.role}
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Convite */}
         <section id="cta" className="scroll-mt-24">
-          <div className="container py-24 md:py-36">
+          <div className="container pb-24 md:pb-36">
             <Reveal>
               <div className="relative overflow-hidden rounded-2xl bg-clay/70 px-8 py-16 md:px-16 md:py-24">
-                <Sunflower className="pointer-events-none absolute -bottom-16 -right-16 hidden w-[300px] opacity-70 md:block lg:right-10 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2" />
+                <Lotus className="pointer-events-none absolute -bottom-16 -right-16 hidden w-[300px] opacity-70 md:block lg:right-10 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2" />
                 <div className="relative max-w-xl">
                   <h2 className={H2}>Pronta/o para voltares a ti?</h2>
                   <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
@@ -292,7 +327,9 @@ export default function HomePage() {
                   </p>
                   <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
                     <BookButton size="lg" />
-                    <p className="text-sm text-muted-foreground">Turmas pequenas, máximo 10 alunos por aula.</p>
+                    <p className="text-sm text-muted-foreground">
+                      Turmas pequenas, máximo {STUDIO.maxClassSize} alunos por aula.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -369,7 +406,7 @@ export default function HomePage() {
                   className="absolute inset-0 size-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Localização do SM_Estúdio no mapa"
+                  title={`Localização do ${STUDIO.name} no mapa`}
                 />
               </div>
             </Reveal>

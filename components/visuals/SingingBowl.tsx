@@ -37,12 +37,12 @@ export function SingingBowl({ className }: { className?: string }) {
       {/* bowl body */}
       <path
         d={`M 112 ${RIM} C 116 ${RIM + 46}, 152 ${RIM + 76}, ${CX} ${RIM + 76} C 248 ${RIM + 76}, 284 ${RIM + 46}, 288 ${RIM}`}
-        className="fill-card stroke-sun"
+        className="fill-card stroke-gold"
         strokeWidth="1.25"
         strokeLinejoin="round"
       />
       {/* rim */}
-      <ellipse cx={CX} cy={RIM} rx="88" ry="14" className="fill-card stroke-sun" strokeWidth="1.25" />
+      <ellipse cx={CX} cy={RIM} rx="88" ry="14" className="fill-card stroke-gold" strokeWidth="1.25" />
       {/* mallet resting beside the bowl */}
       <g transform="rotate(-26 312 300)">
         <rect x="306" y="236" width="10" height="92" rx="5" fill="none" className="stroke-clay-line" strokeWidth="1.25" />

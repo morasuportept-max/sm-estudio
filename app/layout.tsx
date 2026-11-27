@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Figtree } from "next/font/google";
 import { Splash } from "@/components/site/Splash";
+import { SITE_URL, STUDIO } from "@/lib/site-content";
 import { SPLASH_SCRIPT } from "@/lib/splash";
 import "./globals.css";
 
@@ -14,21 +15,19 @@ const display = Cormorant_Garamond({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sm-estudio.vercel.app";
-const TITLE = "SM_Estúdio - Yoga, Pilates e Yoga Kids em Águas Santas, Maia";
-const DESCRIPTION =
-  "Estúdio de Yoga, Pilates e Yoga Kids em Águas Santas, Maia. Movimento que equilibra, respiração que transforma.";
+const TITLE = `${STUDIO.name} - Yoga, Pilates e relaxamento no ${STUDIO.locality}`;
+const DESCRIPTION = `Estúdio de Yoga, Pilates e relaxamento no ${STUDIO.locality}. Turmas pequenas, ao teu ritmo.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ["yoga Águas Santas", "pilates Maia", "yoga kids", "yoga nidra", "estúdio de yoga Porto"],
+  keywords: [`yoga ${STUDIO.locality}`, `pilates ${STUDIO.locality}`, "yoga kids", "meditação", "estúdio de yoga"],
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: SITE_URL,
-    siteName: "SM_Estúdio",
+    siteName: STUDIO.name,
     locale: "pt_PT",
     type: "website",
   },

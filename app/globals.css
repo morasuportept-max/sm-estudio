@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 /*
-  SM_Estúdio palette: calm, light and warm.
-  Linen base, soft sage and clay as quiet secondary tones, the sunflower gold
-  only as a small accent. Light only: the studio should feel like daylight.
+  Yoga studio palette: calm, light and warm.
+  Linen base, soft sage and clay as quiet secondary tones, warm gold only as
+  a small accent. Light only: the studio should feel like daylight.
   Values are HSL channels (shadcn/ui convention for Tailwind v3).
 */
 @layer base {
@@ -31,8 +31,8 @@
     --input: 38 22% 81%; /* #D9D1C3 */
     --ring: 42 68% 30%;
 
-    --sun: 42 64% 53%; /* #D4A73C sunflower gold, decorative only */
-    --sun-ink: 42 68% 30%; /* #7F6119 gold dark enough for text */
+    --gold: 42 64% 53%; /* #D4A73C warm gold, decorative only */
+    --gold-ink: 42 68% 30%; /* #7F6119 gold dark enough for text */
     --sage: 84 21% 91%; /* #E8ECE2 */
     --sage-foreground: 48 8% 23%;
     --sage-line: 98 14% 63%; /* #9CAD92 illustration strokes */
@@ -53,6 +53,8 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    /* Cormorant defaults to old-style figures; times read better lining. */
+    font-variant-numeric: lining-nums;
   }
 
   h1,
@@ -72,7 +74,7 @@
   }
 
   ::selection {
-    background: hsl(var(--sun) / 0.25);
+    background: hsl(var(--gold) / 0.25);
   }
 }
 

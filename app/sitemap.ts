@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sm-estudio.vercel.app";
+import { SITE_URL } from "@/lib/site-content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

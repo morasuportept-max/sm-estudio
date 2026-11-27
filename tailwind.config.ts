@@ -28,8 +28,8 @@ const config: Config = {
         border: token("border"),
         input: token("input"),
         ring: token("ring"),
-        // Brand: the sunflower gold from the SM_Estúdio logo, used as a small accent.
-        sun: { DEFAULT: token("sun"), ink: token("sun-ink") },
+        // Warm gold, used only as a small accent.
+        gold: { DEFAULT: token("gold"), ink: token("gold-ink") },
         // Soft secondary tones and their thin illustration strokes.
         sage: { DEFAULT: token("sage"), foreground: token("sage-foreground"), line: token("sage-line") },
         clay: { DEFAULT: token("clay"), foreground: token("clay-foreground"), line: token("clay-line") },

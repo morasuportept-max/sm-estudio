@@ -1,45 +1,39 @@
-# Template — Yoga (SM_Estúdio)
+# Template — Estúdio de Yoga
 
-Scaffold Next.js (App Router) + TypeScript + Tailwind para o nicho de **estúdios de yoga
-e pilates**, com o conteúdo real do cliente-alvo **SM_Estúdio** (Simone Melgaço, Águas
-Santas, Maia), extraído do Instagram [@estudio.simonemelgaco](https://www.instagram.com/estudio.simonemelgaco/).
+Site de uma página para estúdios de yoga e pilates, com um cliente fictício
+(**Estúdio Mareia**) para servir de base a novos clientes.
 
 ## Stack
 - Next.js 15 (App Router), React 19, TypeScript
-- Tailwind CSS (paleta custom `sm.*` — dourado/âmbar, castanho escuro (ink), creme,
-  fiel à identidade visual do Instagram do estúdio)
-- Sem backend — conteúdo estático em `lib/mock-data.ts`.
+- Tailwind CSS 3 + componentes shadcn/ui (`components/ui`)
+- Sem backend: todo o conteúdo é estático.
 
-## Identidade visual (SM_Estúdio)
-- `sm.gold` `#C9973E` / `sm.gold-dark` `#A6791F` / `sm.gold-light` `#E9CD86`
-- `sm.ink` `#2A1D10` / `sm.ink-light` `#4A3823`
-- `sm.cream` `#FBF5E7` / `sm.cream-dark` `#EEE0BE`
+## Adaptar a um cliente
+Todo o conteúdo específico do cliente está em **`lib/site-content.ts`**:
+- `STUDIO`: nome, slogan, professora, morada, código postal, localidade,
+  WhatsApp, Instagram e pesquisa do mapa (usados no topo, rodapé, FAQ,
+  metadados, splash e mapa).
+- `SITE_URL`: domínio (ou `NEXT_PUBLIC_SITE_URL` no ambiente).
+- `PROGRAMS`, `WEEK`, `SCHEDULE_NOTE`, `OFFERINGS`, `PRINCIPLES`, `FAQS`.
+- `TESTIMONIALS`: entradas genéricas de exemplo. Substituir por testemunhos
+  reais (com autorização) antes de publicar.
 
-## Conteúdo real incluído
-- Horários reais (Segunda a Quinta: Pilates, Yoga Kids, Hatha Yoga, Yoga Nidra)
-- Morada: Praceta Jaime Cortesão, 116 - Loja 11, Águas Santas, Maia
-- Contacto: WhatsApp 915 964 238, Instagram @estudio.simonemelgaco
-- Copy de benefícios (Pilates/Yoga) tirada dos destaques e posts fixos do Instagram
+Os contactos atuais são **marcadores de posição**: telefone `+351 912 345 678`,
+Instagram `@estudiomareia`, morada `Rua Exemplo, 100, 4000-000 Porto`.
 
-⚠️ **Testemunhos são placeholders** — não existem reviews públicos no Instagram do
-estúdio; substituir por depoimentos reais antes de publicar.
-
-## Efeitos de scroll
-- `components/Reveal.tsx` — fade + slide-up + blur ao entrar no viewport (ou ao carregar,
-  no hero), respeita `prefers-reduced-motion`.
-- `components/Navbar.tsx` — ganha fundo translúcido + blur ao fazer scroll.
-- `components/WhyTrain.tsx` — cada princípio acende com IntersectionObserver.
-- `components/TestimonialCarousel.tsx` — carousel 3D com perspetiva/rotateY, autoplay
-  (pausa no hover), navegação por bolinhas e setas.
+## Design
+- Paleta clara e quente (tokens HSL em `app/globals.css`): linho `#F8F5EF`,
+  texto `#403E36`, sálvia `#5C6A54` / `#E8ECE2`, argila `#F3EAE0`, dourado
+  `#D4A73C` só como acento.
+- Tipografia: Cormorant Garamond (títulos) + Figtree (texto), via `next/font`.
+- Ilustrações em traço fino feitas em código: lótus (`components/visuals/Lotus.tsx`)
+  e taça tibetana (`components/visuals/SingingBowl.tsx`).
+- Movimento mínimo: fade-in suave uma vez ao entrar no ecrã (`components/site/Reveal.tsx`)
+  e splash inicial uma vez por sessão (`components/site/Splash.tsx`). Ambos
+  desligados com `prefers-reduced-motion`.
 
 ## Desenvolvimento
 ```bash
 npm install
 npm run dev
 ```
-
-## Próximos passos
-1. Substituir a imagem placeholder (retângulos `bg-sm-cream-dark`) por fotos reais do estúdio.
-2. Substituir os testemunhos placeholder por reviews reais (Google/Instagram).
-3. Ligar `ContactForm` a um serviço real (email, CRM, WhatsApp).
-4. Configurar domínio e deploy no Vercel.

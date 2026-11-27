@@ -1,23 +1,27 @@
-// Real SM_Estúdio content (Instagram @estudio.simonemelgaco, WhatsApp, morada).
-// Edit facts here; the page only lays them out.
+// Template content for a fictional yoga studio.
+// Every client-specific fact lives here: swap this file per client and the
+// page, metadata, footer and splash follow.
+
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
 
 export const STUDIO = {
-  name: "SM_Estúdio",
-  teacher: "Simone Melgaço",
-  pillars: ["Yoga", "Pilates", "Bem-estar"],
-  address: "Praceta Jaime Cortesão, 116 - Loja 11",
-  locality: "Águas Santas, Maia",
-  postalCode: "4425-101",
-  whatsappDisplay: "915 964 238",
-  whatsappUrl: "https://wa.me/351915964238",
-  instagramHandle: "@estudio.simonemelgaco",
-  instagramUrl: "https://www.instagram.com/estudio.simonemelgaco/",
-  mapsQuery: "Praceta Jaime Cortesão, 116, Águas Santas, Maia, Portugal",
+  name: "Estúdio Mareia",
+  tagline: "Yoga | Pilates | Bem-estar",
+  teacher: "Inês",
+  maxClassSize: 10,
+  address: "Rua Exemplo, 100",
+  locality: "Porto",
+  postalCode: "4000-000",
+  whatsappDisplay: "+351 912 345 678",
+  whatsappUrl: "https://wa.me/351912345678",
+  instagramHandle: "@estudiomareia",
+  instagramUrl: "https://www.instagram.com/estudiomareia/",
+  mapsQuery: "Porto, Portugal",
 } as const;
 
 export const NAV_LINKS = [
   { label: "Aulas", href: "#aulas" },
-  { label: "A Nossa Essência", href: "#our-story" },
+  { label: "O Estúdio", href: "#our-story" },
   { label: "Horários", href: "#schedule" },
   { label: "Contacto", href: "#contact" },
 ];
@@ -35,32 +39,31 @@ export const PROGRAMS: Program[] = [
     id: "hatha",
     title: "Hatha Yoga",
     whatIs:
-      "O caminho mais tradicional do yoga: posturas mantidas com presença, respiração consciente e atenção ao momento presente.",
+      "A base tradicional do yoga: posturas mantidas com calma, respiração consciente e atenção ao momento presente.",
     forWho:
-      "Para quem procura mais flexibilidade, foco e relaxamento. Não é preciso experiência nem seres flexível para começar.",
-    schedule: "Segunda e Quarta, às 10h00 e 19h30.",
+      "Para quem quer ganhar flexibilidade, foco e tranquilidade. Não precisas de experiência nem de seres flexível.",
+    schedule: "Segunda e Quarta, às 9h30 e 19h00.",
   },
   {
     id: "pilates",
     title: "Pilates",
-    whatIs:
-      "Um método de fortalecimento baseado em movimentos controlados e conscientes, que trabalha o centro do corpo.",
-    forWho: "Para quem quer melhorar a postura, a força e a coordenação, com pouco impacto nas articulações.",
-    schedule: "Segunda às 10h00; Terça e Quinta às 18h15 e 19h15.",
+    whatIs: "Movimentos controlados e precisos que fortalecem o centro do corpo e melhoram o alinhamento.",
+    forWho: "Para quem quer mais força, melhor postura e menos tensão nas costas, com pouco impacto nas articulações.",
+    schedule: "Terça e Quinta, às 9h30 e 18h30.",
   },
   {
     id: "kids",
     title: "Yoga Kids",
-    whatIs: "Aulas de yoga adaptadas às crianças, com jogos, movimento e respiração de forma lúdica.",
-    forWho: "Para os mais novos descobrirem o corpo e a calma desde cedo.",
-    schedule: "Segunda e Quarta, às 18h30.",
+    whatIs: "Yoga adaptado às crianças, com histórias, jogos e respiração, sempre de forma lúdica.",
+    forWho: "Para crianças dos 5 aos 10 anos descobrirem o corpo, a concentração e a calma.",
+    schedule: "Quarta, às 17h30.",
   },
   {
-    id: "nidra",
-    title: "Yoga Nidra",
-    whatIs: "Uma aula aberta de relaxamento profundo guiado.",
-    forWho: "Para desacelerar e voltar a ti. Vagas limitadas, com no máximo 10 alunos por turma.",
-    schedule: "Terça e Quinta, às 20h15.",
+    id: "relax",
+    title: "Relaxamento",
+    whatIs: "Uma aula guiada de relaxamento profundo e meditação, deitado no tapete, sem esforço físico.",
+    forWho: "Para quem precisa de abrandar, dormir melhor ou simplesmente fechar o dia com calma.",
+    schedule: "Terça e Quinta, às 20h00.",
   },
 ];
 
@@ -70,61 +73,62 @@ export const WEEK: { day: string; classes: ScheduleRow[] }[] = [
   {
     day: "Segunda",
     classes: [
-      { time: "10h00", course: "Pilates" },
-      { time: "18h30", course: "Yoga Kids" },
-      { time: "19h30", course: "Hatha Yoga" },
+      { time: "9h30", course: "Hatha Yoga" },
+      { time: "19h00", course: "Hatha Yoga" },
     ],
   },
   {
     day: "Terça",
     classes: [
-      { time: "18h15", course: "Pilates" },
-      { time: "19h15", course: "Pilates" },
-      { time: "20h15", course: "Yoga Nidra" },
+      { time: "9h30", course: "Pilates" },
+      { time: "18h30", course: "Pilates" },
+      { time: "20h00", course: "Relaxamento" },
     ],
   },
   {
     day: "Quarta",
     classes: [
-      { time: "10h00", course: "Hatha Yoga" },
-      { time: "18h30", course: "Yoga Kids" },
-      { time: "19h30", course: "Hatha Yoga" },
+      { time: "9h30", course: "Hatha Yoga" },
+      { time: "17h30", course: "Yoga Kids" },
+      { time: "19h00", course: "Hatha Yoga" },
     ],
   },
   {
     day: "Quinta",
     classes: [
-      { time: "18h15", course: "Pilates" },
-      { time: "19h15", course: "Pilates" },
-      { time: "20h15", course: "Yoga Nidra" },
+      { time: "9h30", course: "Pilates" },
+      { time: "18h30", course: "Pilates" },
+      { time: "20h00", course: "Relaxamento" },
     ],
   },
 ];
 
-export const OFFERINGS = ["Hatha Yoga", "Pilates", "Yoga Kids", "Yoga Nidra", "Meditação", "Workshops"];
+export const SCHEDULE_NOTE = "Sexta e sábado: workshops e aulas especiais, anunciados no Instagram.";
+
+export const OFFERINGS = ["Hatha Yoga", "Pilates", "Yoga Kids", "Relaxamento", "Meditação", "Workshops"];
 
 export type Principle = { title: string; description: string };
 
 export const PRINCIPLES: Principle[] = [
   {
-    title: "Fortalece o centro",
-    description: "O Pilates trabalha a postura, a força e a tonificação com movimentos eficientes e conscientes.",
+    title: "Sem pressa",
+    description: "Cada aula tem o seu tempo. Praticamos com atenção, sem competição nem comparação.",
   },
   {
-    title: "Respiração que transforma",
-    description: "O Yoga promove relaxamento, melhora a respiração e traz foco e presença a cada aula.",
+    title: "Respiração primeiro",
+    description: "A respiração guia o movimento. É por aí que o corpo abranda e a mente acalma.",
   },
   {
-    title: "Turmas íntimas",
-    description: "Vagas limitadas e turmas com no máximo 10 alunos, para um acompanhamento próximo em cada aula.",
+    title: "Turmas pequenas",
+    description: `No máximo ${STUDIO.maxClassSize} alunos por aula, para que cada pessoa tenha acompanhamento próximo.`,
   },
   {
-    title: "Yoga desde pequenos",
-    description: "Aulas de Yoga Kids pensadas para as crianças descobrirem o corpo e a calma desde cedo.",
+    title: "Para todas as idades",
+    description: "Do Yoga Kids às turmas de adultos, há uma prática à medida de cada fase da vida.",
   },
   {
-    title: "Yoga Nidra e meditação",
-    description: "Aulas abertas de Yoga Nidra e workshops de meditação para desacelerar e voltar a ti.",
+    title: "Descansar também conta",
+    description: "Relaxamento e meditação fazem parte da prática. Sair mais leve é tão importante como sair mais forte.",
   },
 ];
 
@@ -132,72 +136,54 @@ export type FAQ = { question: string; answer: string };
 
 export const FAQS: FAQ[] = [
   {
-    question: "A partir de que idade se pode começar a praticar?",
+    question: "Nunca pratiquei. Posso começar?",
     answer:
-      "Temos a turma de Yoga Kids para os mais novos, e as turmas de Hatha Yoga e Pilates para adultos. Contacta-nos para saber a idade mínima de cada turma.",
+      "Claro. Todas as turmas são abertas a todos os níveis e as posturas têm sempre alternativas. Vais ao teu ritmo, em turmas pequenas.",
   },
   {
-    question: "Preciso de trazer tapete na primeira vez?",
-    answer:
-      "Não, temos tapetes disponíveis para a tua primeira aula. Depois, se quiseres o teu próprio, podemos aconselhar-te.",
+    question: "Preciso de trazer tapete?",
+    answer: "Não. O estúdio tem tapetes e acessórios para todos. Se preferires o teu, és bem-vindo/a a trazê-lo.",
   },
   {
-    question: "Nunca fiz yoga nem pilates. Vou sentir-me perdido/a?",
-    answer:
-      "É exatamente para quem começa que o Hatha Yoga e o Pilates foram pensados. Vais com o teu próprio ritmo, em turmas pequenas.",
-  },
-  {
-    question: "O que é o Yoga Nidra e como funciona?",
-    answer:
-      "É uma aula aberta de relaxamento profundo guiado, às terças e quintas às 20h15. As vagas são limitadas, com no máximo 10 alunos por turma.",
-  },
-  {
-    question: "Como funciona o Yoga Kids?",
-    answer:
-      "Aulas às segundas e quartas, às 18h30, pensadas para as crianças aprenderem movimento, respiração e calma de forma lúdica.",
+    question: "Que roupa devo usar?",
+    answer: "Roupa confortável que te deixe mexer à vontade. Pratica-se descalço, por isso não precisas de calçado.",
   },
   {
     question: "Sou pouco flexível. Isso impede-me de praticar?",
     answer: "Não. A flexibilidade vem com a prática, não é o bilhete de entrada.",
   },
   {
+    question: "A partir de que idade há aulas para crianças?",
+    answer: "O Yoga Kids é para crianças dos 5 aos 10 anos. A partir daí podem juntar-se às turmas de adultos.",
+  },
+  {
     question: "Onde fica o estúdio?",
-    answer:
-      "Praceta Jaime Cortesão, 116 - Loja 11, Águas Santas, Maia (Porto). A entrada é fácil e temos estacionamento nas imediações.",
+    answer: `${STUDIO.address}, ${STUDIO.postalCode} ${STUDIO.locality}.`,
   },
   {
     question: "Como marco a minha aula?",
-    answer:
-      "Fala connosco por WhatsApp (915 964 238) ou por mensagem no Instagram @estudio.simonemelgaco. Ajudamos-te a escolher a turma certa.",
+    answer: `Fala connosco por WhatsApp (${STUDIO.whatsappDisplay}) ou por mensagem no Instagram ${STUDIO.instagramHandle}. Ajudamos-te a escolher a turma certa.`,
   },
 ];
 
 export type Testimonial = { quote: string; name: string; role: string };
 
-// Not rendered. These came with the original template and are not confirmed as
-// real reviews from SM_Estúdio students. Only publish after the client confirms
-// each one (name and permission) or replaces them with real Google reviews.
-export const TESTIMONIALS_POR_CONFIRMAR: Testimonial[] = [
+// Generic template entries. Replace with the client's real reviews (with
+// permission) before going live.
+export const TESTIMONIALS: Testimonial[] = [
   {
-    quote:
-      "Comecei o Pilates sem qualquer experiência e em poucas semanas já sentia mais força e postura. As turmas pequenas fazem toda a diferença.",
-    name: "Beatriz Nogueira",
+    quote: "Comecei sem qualquer experiência e senti-me à vontade desde a primeira aula. As turmas pequenas fazem toda a diferença.",
+    name: "Marta",
+    role: "Hatha Yoga",
+  },
+  {
+    quote: "O Pilates ajudou-me imenso com as dores de costas. Saio sempre com o corpo mais leve.",
+    name: "João",
     role: "Pilates",
   },
   {
-    quote: "O Yoga Nidra às terças à noite tornou-se o momento da semana que mais me pertence. Saio sempre mais leve.",
-    name: "Carlos Mendes",
-    role: "Yoga Nidra",
-  },
-  {
-    quote:
-      "A minha filha adora o Yoga Kids. Chega a casa mais calma e feliz, e a Simone tem uma paciência incrível com eles.",
-    name: "Sofia Duarte",
-    role: "Yoga Kids (encarregada de educação)",
-  },
-  {
-    quote: "Entre o Hatha Yoga e o Pilates, encontrei ali um equilíbrio que andava a precisar há anos.",
-    name: "Rui Pinto",
-    role: "Hatha Yoga & Pilates",
+    quote: "A aula de relaxamento à noite tornou-se o meu momento da semana. Durmo muito melhor desde que comecei.",
+    name: "Ana",
+    role: "Relaxamento",
   },
 ];

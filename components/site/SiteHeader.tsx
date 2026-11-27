@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { LotusMark } from "@/components/visuals/Lotus";
 import { NAV_LINKS, STUDIO } from "@/lib/site-content";
 
 export function SiteHeader() {
@@ -14,12 +14,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-[72px] items-center justify-between gap-6">
-        <a href="#hero" className="flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label="SM_Estúdio, voltar ao início">
-          <Image src="/images/logo.jpg" alt="" width={40} height={40} className="size-10 rounded-full" priority />
+        <a href="#hero" className="flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label={`${STUDIO.name}, voltar ao início`}>
+          <span className="flex size-10 items-center justify-center rounded-full border bg-card text-gold-ink">
+            <LotusMark className="size-6" />
+          </span>
           <span className="flex flex-col leading-none">
             <span className="font-display text-xl font-medium">{STUDIO.name}</span>
             <span className="mt-1 hidden text-[11px] font-medium text-muted-foreground sm:block">
-              Yoga | Pilates | Bem-estar
+              {STUDIO.tagline}
             </span>
           </span>
         </a>
@@ -55,7 +57,7 @@ export function SiteHeader() {
             <SheetContent side="right" className="flex w-[86vw] max-w-sm flex-col gap-6 pt-16">
               <SheetHeader className="text-left">
                 <SheetTitle className="font-display text-2xl">{STUDIO.name}</SheetTitle>
-                <SheetDescription>Yoga, Pilates e Yoga Kids em {STUDIO.locality}.</SheetDescription>
+                <SheetDescription>Yoga, Pilates e relaxamento no {STUDIO.locality}.</SheetDescription>
               </SheetHeader>
               <nav aria-label="Menu">
                 <ul className="flex flex-col">

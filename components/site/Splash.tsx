@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Sunflower } from "@/components/visuals/Sunflower";
+import { Lotus } from "@/components/visuals/Lotus";
 import { STUDIO } from "@/lib/site-content";
 
 /*
@@ -40,9 +40,9 @@ export function Splash() {
   return (
     <div ref={ref} aria-hidden="true" className="splash fixed inset-0 z-[60] flex-col items-center justify-center bg-background">
       <div className="splash-inner flex flex-col items-center text-center">
-        <Sunflower className="w-36 md:w-44" />
+        <Lotus className="w-36 md:w-44" />
         <p className="mt-8 font-display text-4xl md:text-5xl">{STUDIO.name}</p>
-        <p className="mt-3 text-xs uppercase tracking-[0.22em] text-muted-foreground">Yoga | Pilates | Bem-estar</p>
+        <p className="mt-3 text-xs uppercase tracking-[0.22em] text-muted-foreground">{STUDIO.tagline}</p>
       </div>
     </div>
   );
