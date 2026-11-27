@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { InstagramIcon, WhatsappIcon } from "@/components/icons";
-import { Marquee } from "@/components/site/Marquee";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -19,7 +18,7 @@ const MAPS_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(STUDIO.ma
 const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO.mapsQuery)}`;
 
 function BookButton({ variant = "default", size = "default", className }: {
-  variant?: "default" | "sun" | "light";
+  variant?: "default" | "outline";
   size?: "default" | "lg";
   className?: string;
 }) {
@@ -32,17 +31,17 @@ function BookButton({ variant = "default", size = "default", className }: {
   );
 }
 
+// Five quiet cells: soft tints and hairlines, nothing dark.
 const PRINCIPLE_STYLE = [
-  { cell: "md:col-span-4 bg-sun text-sun-foreground min-h-[260px]", body: "text-sun-foreground/85", Icon: null },
-  { cell: "md:col-span-2 bg-sage text-sage-foreground", body: "text-sage-foreground/80", Icon: Wind },
-  { cell: "md:col-span-2 border bg-card", body: "text-muted-foreground", Icon: Users },
-  { cell: "md:col-span-2 bg-moss text-moss-foreground", body: "text-moss-foreground/80", Icon: Sprout },
-  {
-    cell: "md:col-span-2 border bg-card bg-[radial-gradient(hsl(var(--sun)/0.28)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
-    body: "text-muted-foreground",
-    Icon: Moon,
-  },
+  { cell: "md:col-span-4 bg-clay min-h-[240px]", Icon: null },
+  { cell: "md:col-span-2 bg-sage", Icon: Wind },
+  { cell: "md:col-span-2 border bg-card", Icon: Users },
+  { cell: "md:col-span-2 bg-sage/60", Icon: Sprout },
+  { cell: "md:col-span-2 border bg-card", Icon: Moon },
 ] as const;
+
+const EYEBROW = "text-xs font-medium uppercase tracking-[0.2em] text-sun-ink";
+const H2 = "text-[2.6rem] font-normal leading-[1.05] tracking-[-0.01em] md:text-6xl";
 
 export default function HomePage() {
   return (
@@ -58,22 +57,22 @@ export default function HomePage() {
       <main id="main">
         {/* Hero */}
         <section id="hero" className="scroll-mt-24">
-          <div className="container grid items-center gap-10 pb-16 pt-10 md:pt-14 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:py-12">
+          <div className="container grid items-center gap-16 pb-24 pt-16 md:pb-32 md:pt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20 lg:py-36">
             <div className="flex flex-col items-start">
-              <p className="flex items-center gap-2 text-sm font-semibold text-sun-ink">
-                <MapPin aria-hidden="true" className="size-4" strokeWidth={2} />
+              <p className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                <MapPin aria-hidden="true" className="size-3.5 text-sun-ink" strokeWidth={1.5} />
                 Águas Santas, Maia
               </p>
-              <h1 className="mt-6 text-[clamp(2.35rem,4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+              <h1 className="mt-8 text-[clamp(2.9rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.015em]">
                 Movimento que equilibra.
                 <br />
-                Respiração que <span className="text-sun-ink">transforma</span>.
+                Respiração que <em className="text-primary">transforma</em>.
               </h1>
-              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
+              <p className="mt-8 max-w-[44ch] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
                 Yoga, Pilates e Yoga Kids em turmas pequenas, num estúdio pensado para desacelerares e voltares à tua
                 respiração.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-10 flex flex-wrap items-center gap-3">
                 <BookButton size="lg" />
                 <Button asChild variant="outline" size="lg">
                   <a href="#schedule">Ver horários</a>
@@ -81,47 +80,49 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[380px] md:max-w-[480px] lg:max-w-[560px]">
-              <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-sage/70 blur-2xl" />
-              <Sunflower
-                className="relative w-full"
-                ringId="hero-ring"
-                ringText="YOGA | PILATES | BEM-ESTAR | YOGA | PILATES | BEM-ESTAR |"
-              />
-            </div>
+            <Reveal delay={120} className="mx-auto w-full max-w-[260px] md:max-w-[320px] lg:max-w-[360px]">
+              <Sunflower className="w-full" />
+            </Reveal>
           </div>
         </section>
 
-        <Marquee items={OFFERINGS} />
+        {/* What happens in the studio: one still line, no motion */}
+        <section aria-label="O que acontece no estúdio" className="border-y border-border/70">
+          <ul className="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-7 text-sm uppercase tracking-[0.18em] text-muted-foreground md:gap-x-10">
+            {OFFERINGS.map((item, n) => (
+              <li key={item} className="flex items-center gap-6 md:gap-10">
+                {n > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-sun" />}
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Sobre: the code-built visual that replaces the photo */}
         <section id="our-story" className="scroll-mt-24">
-          <div className="container grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
+          <div className="container grid items-center gap-16 py-24 md:py-36 lg:grid-cols-2 lg:gap-24">
             <Reveal>
-              <figure className="relative mx-auto aspect-[4/5] w-full max-w-[520px] overflow-hidden rounded-2xl bg-moss">
-                <SingingBowl gradientId="bowl" className="absolute inset-0 size-full" />
-                <div className="absolute left-7 top-7 flex items-center gap-2 text-moss-foreground/75">
-                  <SunMark className="size-5 text-sun" />
-                  <span className="text-sm font-semibold">{STUDIO.name}</span>
-                </div>
-                <figcaption className="absolute inset-x-0 bottom-0 p-7 md:p-9">
-                  <span className="block font-display text-3xl font-semibold tracking-tight text-moss-foreground md:text-4xl">
-                    {STUDIO.teacher}
+              <figure className="mx-auto flex w-full max-w-[460px] flex-col items-center rounded-2xl bg-clay/70 px-8 pb-10 pt-12 text-center md:px-12">
+                <SingingBowl className="w-full max-w-[260px]" />
+                <figcaption className="mt-6">
+                  <span className="block font-display text-3xl md:text-4xl">{STUDIO.teacher}</span>
+                  <span className="mt-2 block text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                    Yoga | Pilates | Bem-estar
                   </span>
-                  <span className="mt-2 block text-sm font-semibold text-sun">Yoga | Pilates | Bem-estar</span>
                 </figcaption>
               </figure>
             </Reveal>
 
             <div className="flex flex-col items-start">
               <Reveal>
-                <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.025em] md:text-5xl">
+                <p className={EYEBROW}>{STUDIO.name}</p>
+                <h2 className={cn("mt-4", H2)}>
                   Corpo e mente.
                   <br />
                   Um só movimento.
                 </h2>
               </Reveal>
-              <Reveal delay={80} className="mt-7 flex max-w-[58ch] flex-col gap-4 text-lg leading-relaxed text-muted-foreground">
+              <Reveal delay={80} className="mt-8 flex max-w-[56ch] flex-col gap-4 text-lg leading-relaxed text-muted-foreground">
                 <p>
                   O SM_Estúdio nasce em Águas Santas para juntar Yoga e Pilates no mesmo espaço. O Pilates fortalece o
                   centro, melhora a postura e a coordenação, e o Yoga promove relaxamento, flexibilidade e foco. Duas
@@ -137,7 +138,7 @@ export default function HomePage() {
                 <ul className="flex flex-wrap gap-2" aria-label="Práticas no estúdio">
                   {["Yoga", "Pilates", "Yoga Kids", "Meditação", "Workshops"].map((t) => (
                     <li key={t}>
-                      <Badge variant="outline">{t}</Badge>
+                      <Badge variant="sage">{t}</Badge>
                     </li>
                   ))}
                 </ul>
@@ -147,13 +148,13 @@ export default function HomePage() {
         </section>
 
         {/* Aulas */}
-        <section id="aulas" className="scroll-mt-24 bg-card/60">
-          <div className="container py-20 md:py-28">
+        <section id="aulas" className="scroll-mt-24 bg-card/70">
+          <div className="container py-24 md:py-36">
             <Reveal>
-              <h2 className="text-4xl font-semibold tracking-[-0.025em] md:text-5xl">Encontra o teu caminho</h2>
+              <h2 className={H2}>Encontra o teu caminho</h2>
             </Reveal>
             <Reveal delay={80}>
-              <Tabs defaultValue={PROGRAMS[0].id} className="mt-10">
+              <Tabs defaultValue={PROGRAMS[0].id} className="mt-12">
                 <div className="-mx-5 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
                   <TabsList aria-label="Escolhe uma aula">
                     {PROGRAMS.map((p) => (
@@ -165,33 +166,33 @@ export default function HomePage() {
                 </div>
                 {PROGRAMS.map((p) => (
                   <TabsContent key={p.id} value={p.id}>
-                    <div className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
+                    <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
                       <Card className="bg-background">
                         <CardHeader>
-                          <CardTitle className="text-3xl md:text-4xl">
+                          <CardTitle className="text-4xl md:text-5xl">
                             <h3>{p.title}</h3>
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="grid gap-8 sm:grid-cols-2">
                           <div>
-                            <h4 className="text-sm font-semibold text-sun-ink">O que é</h4>
-                            <p className="mt-2 leading-relaxed">{p.whatIs}</p>
+                            <h4 className={EYEBROW}>O que é</h4>
+                            <p className="mt-3 leading-relaxed text-muted-foreground">{p.whatIs}</p>
                           </div>
                           <div>
-                            <h4 className="text-sm font-semibold text-sun-ink">Para quem é</h4>
-                            <p className="mt-2 leading-relaxed">{p.forWho}</p>
+                            <h4 className={EYEBROW}>Para quem é</h4>
+                            <p className="mt-3 leading-relaxed text-muted-foreground">{p.forWho}</p>
                           </div>
                         </CardContent>
                       </Card>
-                      <div className="flex flex-col justify-between gap-8 rounded-xl bg-moss p-7 text-moss-foreground">
+                      <div className="flex flex-col justify-between gap-8 rounded-xl bg-sage p-7 md:p-8">
                         <div>
-                          <p className="flex items-center gap-2 text-sm font-semibold text-sun">
-                            <Clock aria-hidden="true" className="size-4" strokeWidth={2} />
+                          <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                            <Clock aria-hidden="true" className="size-4 text-primary" strokeWidth={1.25} />
                             Horário
                           </p>
-                          <p className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight">{p.schedule}</p>
+                          <p className="mt-4 font-display text-3xl leading-snug">{p.schedule}</p>
                         </div>
-                        <BookButton variant="light" className="self-start" />
+                        <BookButton className="self-start" />
                       </div>
                     </div>
                   </TabsContent>
@@ -203,34 +204,27 @@ export default function HomePage() {
 
         {/* Filosofia */}
         <section id="filosofia" className="scroll-mt-24">
-          <div className="container py-20 md:py-28">
+          <div className="container py-24 md:py-36">
             <Reveal className="max-w-2xl">
-              <h2 className="text-4xl font-semibold tracking-[-0.025em] md:text-5xl">A nossa filosofia</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              <h2 className={H2}>A nossa filosofia</h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 Cinco princípios orientam cada aula e cada pessoa que atravessa a nossa porta.
               </p>
             </Reveal>
-            <ul className="mt-12 grid gap-4 md:grid-cols-6">
+            <ul className="mt-14 grid gap-5 md:grid-cols-6">
               {PRINCIPLES.map((p, n) => {
                 const s = PRINCIPLE_STYLE[n];
                 const Icon = s.Icon;
                 return (
                   <li key={p.title} className={cn("relative overflow-hidden rounded-xl", s.cell)}>
-                    <Reveal delay={n * 70} className="flex h-full flex-col justify-end gap-3 p-7 md:p-8">
+                    <Reveal delay={n * 60} className="flex h-full flex-col justify-end gap-3 p-8 md:p-9">
                       {Icon ? (
-                        <Icon aria-hidden="true" strokeWidth={1.5} className="mb-auto size-7 opacity-80" />
+                        <Icon aria-hidden="true" strokeWidth={1.25} className="mb-auto size-6 text-primary" />
                       ) : (
-                        <SunMark className="pointer-events-none absolute -right-10 -top-10 size-56 text-sun-foreground/15 md:size-72" />
+                        <SunMark className="pointer-events-none absolute -right-6 -top-6 size-40 text-clay-line/60 md:size-52" />
                       )}
-                      <h3
-                        className={cn(
-                          "relative mt-10 font-semibold tracking-tight",
-                          n === 0 ? "text-3xl md:text-4xl" : "text-2xl",
-                        )}
-                      >
-                        {p.title}
-                      </h3>
-                      <p className={cn("relative max-w-[44ch] leading-relaxed", s.body)}>{p.description}</p>
+                      <h3 className={cn("relative mt-10", n === 0 ? "text-4xl md:text-5xl" : "text-3xl")}>{p.title}</h3>
+                      <p className="relative max-w-[44ch] leading-relaxed text-muted-foreground">{p.description}</p>
                     </Reveal>
                   </li>
                 );
@@ -240,21 +234,21 @@ export default function HomePage() {
         </section>
 
         {/* Horários */}
-        <section id="schedule" className="scroll-mt-24 bg-card/60">
-          <div className="container py-20 md:py-28">
+        <section id="schedule" className="scroll-mt-24 bg-card/70">
+          <div className="container py-24 md:py-36">
             <Reveal className="max-w-2xl">
-              <p className="text-sm font-semibold text-sun-ink">Horários</p>
-              <h2 className="mt-3 text-4xl font-semibold tracking-[-0.025em] md:text-5xl">A semana no estúdio</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              <p className={EYEBROW}>Horários</p>
+              <h2 className={cn("mt-4", H2)}>A semana no estúdio</h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 Todas as aulas com {STUDIO.teacher}, abertas a todos os níveis. Turmas com no máximo 10 alunos.
               </p>
             </Reveal>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {WEEK.map((d, n) => (
                 <Reveal key={d.day} delay={n * 70}>
                   <Card className="h-full bg-background">
                     <CardHeader className="pb-3">
-                      <CardTitle className="text-2xl">
+                      <CardTitle className="text-3xl">
                         <h3>{d.day}</h3>
                       </CardTitle>
                     </CardHeader>
@@ -264,7 +258,7 @@ export default function HomePage() {
                           <li key={c.time + c.course}>
                             {k > 0 && <Separator className="my-3" />}
                             <div className="flex items-baseline justify-between gap-4">
-                              <span className="font-display text-xl font-medium tabular-nums tracking-tight">
+                              <span className="font-display text-2xl tabular-nums">
                                 {c.time}
                               </span>
                               <span className="text-right text-muted-foreground">{c.course}</span>
@@ -277,7 +271,7 @@ export default function HomePage() {
                 </Reveal>
               ))}
             </div>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <p className="text-muted-foreground">Sexta a domingo: sem aulas marcadas.</p>
               <BookButton />
             </div>
@@ -286,21 +280,19 @@ export default function HomePage() {
 
         {/* Convite */}
         <section id="cta" className="scroll-mt-24">
-          <div className="container py-20 md:py-28">
+          <div className="container py-24 md:py-36">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl bg-moss px-7 py-14 text-moss-foreground md:px-16 md:py-20">
-                <SunMark className="pointer-events-none absolute -bottom-24 -right-20 size-[22rem] text-sun/20 md:-bottom-32 md:-right-16 md:size-[30rem]" />
+              <div className="relative overflow-hidden rounded-2xl bg-clay/70 px-8 py-16 md:px-16 md:py-24">
+                <Sunflower className="pointer-events-none absolute -bottom-16 -right-16 hidden w-[300px] opacity-70 md:block lg:right-10 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2" />
                 <div className="relative max-w-xl">
-                  <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.025em] md:text-5xl">
-                    Pronta/o para voltares a ti?
-                  </h2>
-                  <p className="mt-5 text-lg leading-relaxed text-moss-foreground/80">
+                  <h2 className={H2}>Pronta/o para voltares a ti?</h2>
+                  <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                     Não precisas de experiência nem de seres flexível, só de apareceres. Fala connosco por WhatsApp ou
                     Instagram e escolhe a tua aula.
                   </p>
-                  <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <BookButton variant="sun" size="lg" />
-                    <p className="text-sm text-moss-foreground/75">Turmas pequenas, máximo 10 alunos por aula.</p>
+                  <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <BookButton size="lg" />
+                    <p className="text-sm text-muted-foreground">Turmas pequenas, máximo 10 alunos por aula.</p>
                   </div>
                 </div>
               </div>
@@ -310,10 +302,10 @@ export default function HomePage() {
 
         {/* FAQ */}
         <section id="faq" className="scroll-mt-24">
-          <div className="container grid gap-10 pb-20 md:pb-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="container grid gap-12 pb-24 md:pb-36 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
-              <h2 className="text-4xl font-semibold tracking-[-0.025em] md:text-5xl">Perguntas frequentes</h2>
-              <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">
+              <h2 className={H2}>Perguntas frequentes</h2>
+              <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted-foreground">
                 Tudo o que precisas de saber antes da primeira aula.
               </p>
             </Reveal>
@@ -331,14 +323,14 @@ export default function HomePage() {
         </section>
 
         {/* Contacto */}
-        <section id="contact" className="scroll-mt-24 border-t bg-card/60">
-          <div className="container grid gap-10 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <section id="contact" className="scroll-mt-24 border-t bg-card/70">
+          <div className="container grid gap-12 py-24 md:py-36 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="flex flex-col items-start">
-              <p className="text-sm font-semibold text-sun-ink">Contactos</p>
-              <h2 className="mt-3 text-4xl font-semibold tracking-[-0.025em] md:text-5xl">Vem como és.</h2>
+              <p className={EYEBROW}>Contactos</p>
+              <h2 className={cn("mt-4", H2)}>Vem como és.</h2>
               <ul className="mt-10 flex w-full flex-col gap-6">
                 <li className="flex gap-4">
-                  <MapPin aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-6 shrink-0 text-sun-ink" />
+                  <MapPin aria-hidden="true" strokeWidth={1.25} className="mt-0.5 size-6 shrink-0 text-primary" />
                   <div>
                     <p className="text-lg">
                       {STUDIO.address}
@@ -349,21 +341,21 @@ export default function HomePage() {
                       href={MAPS_LINK}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex min-h-11 items-center font-semibold text-sun-ink underline decoration-sun/50 underline-offset-[6px] hover:decoration-sun-ink"
+                      className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline decoration-primary/30 underline-offset-[6px] hover:decoration-primary"
                     >
                       Ver localização
                     </a>
                   </div>
                 </li>
                 <li className="flex items-center gap-4">
-                  <WhatsappIcon aria-hidden="true" className="size-6 shrink-0 text-sun-ink" />
-                  <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-sun-ink">
+                  <WhatsappIcon aria-hidden="true" className="size-6 shrink-0 text-primary" />
+                  <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-primary">
                     WhatsApp: {STUDIO.whatsappDisplay}
                   </a>
                 </li>
                 <li className="flex items-center gap-4">
-                  <InstagramIcon aria-hidden="true" className="size-6 shrink-0 text-sun-ink" />
-                  <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-sun-ink">
+                  <InstagramIcon aria-hidden="true" className="size-6 shrink-0 text-primary" />
+                  <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-primary">
                     Instagram: {STUDIO.instagramHandle}
                   </a>
                 </li>

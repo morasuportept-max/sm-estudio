@@ -5,7 +5,8 @@ import animate from "tailwindcss-animate";
 const token = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  darkMode: "media",
+  // Light only: no dark variant is used.
+  darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     container: {
@@ -27,15 +28,15 @@ const config: Config = {
         border: token("border"),
         input: token("input"),
         ring: token("ring"),
-        // Brand: the sunflower ochre from the SM_Estúdio logo.
-        sun: { DEFAULT: token("sun"), foreground: token("sun-foreground"), ink: token("sun-ink") },
-        // Deep olive panels.
-        moss: { DEFAULT: token("moss"), foreground: token("moss-foreground"), soft: token("moss-soft") },
-        sage: { DEFAULT: token("sage"), foreground: token("sage-foreground") },
+        // Brand: the sunflower gold from the SM_Estúdio logo, used as a small accent.
+        sun: { DEFAULT: token("sun"), ink: token("sun-ink") },
+        // Soft secondary tones and their thin illustration strokes.
+        sage: { DEFAULT: token("sage"), foreground: token("sage-foreground"), line: token("sage-line") },
+        clay: { DEFAULT: token("clay"), foreground: token("clay-foreground"), line: token("clay-line") },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -45,7 +46,7 @@ const config: Config = {
         "2xl": "calc(var(--radius) + 16px)",
       },
       transitionTimingFunction: {
-        calm: "cubic-bezier(0.16, 1, 0.3, 1)",
+        calm: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
         "accordion-down": {
@@ -56,26 +57,10 @@ const config: Config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "spin-slow": {
-          from: { transform: "rotate(0deg)" },
-          to: { transform: "rotate(360deg)" },
-        },
-        ripple: {
-          "0%": { opacity: "0", transform: "scale(0.35)" },
-          "15%": { opacity: "0.9" },
-          "100%": { opacity: "0", transform: "scale(1)" },
-        },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "spin-slow": "spin-slow 140s linear infinite",
-        ripple: "ripple 6s cubic-bezier(0.16, 1, 0.3, 1) infinite",
-        marquee: "marquee 50s linear infinite",
       },
     },
   },

@@ -10,13 +10,13 @@ const SOCIALS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t bg-card/50">
+      <div className="container grid gap-12 py-20 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-3">
             <Image src="/images/logo.jpg" alt="Logótipo do SM_Estúdio" width={48} height={48} className="size-12 rounded-full" />
             <div>
-              <p className="font-display text-xl font-semibold tracking-tight">{STUDIO.name}</p>
+              <p className="font-display text-2xl font-medium">{STUDIO.name}</p>
               <p className="text-sm text-muted-foreground">Yoga | Pilates | Bem-estar</p>
             </div>
           </div>
@@ -31,7 +31,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-11 items-center justify-center rounded-full border text-foreground transition-colors hover:border-foreground/50 hover:text-sun-ink"
+                  className="flex size-11 items-center justify-center rounded-full border text-foreground transition-colors hover:border-foreground/30 hover:bg-background"
                 >
                   <Icon className="size-[18px]" />
                 </a>
@@ -41,7 +41,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Rodapé">
-          <h2 className="font-sans text-sm font-semibold text-muted-foreground">Navegação</h2>
+          <h2 className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Navegação</h2>
           <ul className="mt-4 flex flex-col">
             <li>
               <a href="#hero" className="inline-flex min-h-10 items-center hover:text-sun-ink">
@@ -59,7 +59,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-sm font-semibold text-muted-foreground">Contacto</h2>
+          <h2 className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Contacto</h2>
           <address className="mt-4 flex flex-col gap-3 not-italic">
             <span>
               {STUDIO.address}

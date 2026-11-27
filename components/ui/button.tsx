@@ -6,16 +6,14 @@ import { cn } from "@/lib/utils"
 
 // SM_Estúdio: every interactive control is a full pill, 44px+ tall.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-semibold transition-[background-color,color,transform,border-color] duration-300 ease-calm active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[1.1em] [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.95rem] font-medium tracking-[0.01em] transition-[background-color,color,transform,border-color] duration-300 ease-calm active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[1.1em] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        sun: "bg-sun text-sun-foreground hover:bg-sun/85",
-        outline: "border border-foreground/25 bg-transparent text-foreground hover:border-foreground/60 hover:bg-foreground/[0.04]",
+        outline: "border border-foreground/20 bg-transparent text-foreground hover:border-foreground/40 hover:bg-card",
         ghost: "text-foreground hover:bg-foreground/[0.06]",
         link: "rounded-none text-sun-ink underline decoration-sun/50 underline-offset-[6px] hover:decoration-sun-ink",
-        light: "bg-moss-foreground text-moss hover:bg-moss-foreground/90",
       },
       size: {
         default: "h-12 px-6",

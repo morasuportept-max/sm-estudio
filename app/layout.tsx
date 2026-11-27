@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Cormorant_Garamond, Figtree } from "next/font/google";
+import { Splash } from "@/components/site/Splash";
+import { SPLASH_SCRIPT } from "@/lib/splash";
 import "./globals.css";
 
 const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const display = Bricolage_Grotesque({
+// A light, elegant serif for headings; Figtree stays as the quiet body face.
+const display = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   variable: "--font-display",
-  axes: ["opsz"],
   display: "swap",
 });
 
@@ -35,16 +39,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F0EFE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#131711" },
-  ],
+  themeColor: "#F8F5EF",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-PT" className={`${sans.variable} ${display.variable}`}>
+    <html lang="pt-PT" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        <Splash />
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>

@@ -12,12 +12,12 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-[72px] items-center justify-between gap-6">
         <a href="#hero" className="flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label="SM_Estúdio, voltar ao início">
           <Image src="/images/logo.jpg" alt="" width={40} height={40} className="size-10 rounded-full" priority />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-lg font-semibold tracking-tight">{STUDIO.name}</span>
+            <span className="font-display text-xl font-medium">{STUDIO.name}</span>
             <span className="mt-1 hidden text-[11px] font-medium text-muted-foreground sm:block">
               Yoga | Pilates | Bem-estar
             </span>
@@ -30,7 +30,7 @@ export function SiteHeader() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-medium text-foreground/80 transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] text-foreground/75 transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
                 >
                   {l.label}
                 </a>
@@ -49,7 +49,7 @@ export function SiteHeader() {
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menu">
-                <Menu strokeWidth={1.75} />
+                <Menu strokeWidth={1.25} />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="flex w-[86vw] max-w-sm flex-col gap-6 pt-16">
@@ -64,7 +64,7 @@ export function SiteHeader() {
                       <a
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="flex min-h-14 items-center border-b font-display text-xl font-medium tracking-tight transition-colors hover:text-sun-ink"
+                        className="flex min-h-14 items-center border-b font-display text-2xl transition-colors hover:text-primary"
                       >
                         {l.label}
                       </a>

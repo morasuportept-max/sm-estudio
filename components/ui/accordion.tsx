@@ -28,13 +28,13 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex min-h-14 flex-1 items-center justify-between gap-6 py-5 text-left font-display text-lg font-medium transition-colors hover:text-sun-ink [&[data-state=open]>svg]:rotate-45",
+        "flex min-h-14 flex-1 items-center justify-between gap-6 py-5 text-left font-display text-xl font-medium transition-colors hover:text-sun-ink [&[data-state=open]>svg]:rotate-45",
         className
       )}
       {...props}
     >
       {children}
-      <Plus aria-hidden="true" strokeWidth={1.75} className="size-5 shrink-0 text-sun-ink transition-transform duration-300 ease-calm" />
+      <Plus aria-hidden="true" strokeWidth={1.25} className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 ease-calm" />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ))
