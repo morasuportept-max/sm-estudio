@@ -9,7 +9,7 @@ import { InstagramIcon, WhatsappIcon } from "@/components/icons";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { SingingBowl } from "@/components/visuals/SingingBowl";
+import Image from "next/image";
 import { Lotus, LotusMark } from "@/components/visuals/Lotus";
 import {
   FAQS,
@@ -107,17 +107,24 @@ export default function HomePage() {
           </ul>
         </section>
 
-        {/* Sobre: the code-built visual that replaces the photo */}
+        {/* Sobre: studio photo with instructor caption */}
         <section id="our-story" className="scroll-mt-24">
           <div className="container grid items-center gap-16 py-24 md:py-36 lg:grid-cols-2 lg:gap-24">
             <Reveal>
-              <figure className="mx-auto flex w-full max-w-[460px] flex-col items-center rounded-2xl bg-clay/70 px-8 pb-10 pt-12 text-center md:px-12">
-                <SingingBowl className="w-full max-w-[260px]" />
-                <figcaption className="mt-6">
-                  <span className="block font-display text-3xl md:text-4xl">{STUDIO.teacher}</span>
-                  <span className="mt-2 block text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                    {STUDIO.tagline}
-                  </span>
+              <figure className="mx-auto w-full max-w-[460px]">
+                <div className="relative aspect-square overflow-hidden rounded-2xl bg-clay/70">
+                  <Image
+                    src="/images/yoga-sobre.jpg"
+                    alt="Praticante de yoga numa postura de alongamento ao ar livre"
+                    fill
+                    sizes="(min-width: 480px) 460px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-5 text-center">
+                  {/* Sans on purpose: Cormorant draws a tall, detached circumflex on "ê". */}
+                  <span className="block text-2xl font-light tracking-wide md:text-3xl">{STUDIO.teacher}</span>
+                  <span className="mt-1 block text-xs uppercase tracking-[0.2em] text-muted-foreground">{STUDIO.tagline}</span>
                 </figcaption>
               </figure>
             </Reveal>
