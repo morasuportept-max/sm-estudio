@@ -1,16 +1,14 @@
-import { Clock, MapPin, Moon, Quote, Sprout, Users, Wind } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { InstagramIcon, WhatsappIcon } from "@/components/icons";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import Image from "next/image";
-import { Lotus, LotusMark } from "@/components/visuals/Lotus";
 import {
   FAQS,
   PRINCIPLES,
@@ -20,7 +18,6 @@ import {
   TESTIMONIALS,
   WEEK,
 } from "@/lib/site-content";
-import { cn } from "@/lib/utils";
 
 const MAPS_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(STUDIO.mapsQuery)}&output=embed`;
 const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO.mapsQuery)}`;
@@ -39,19 +36,22 @@ function BookButton({ variant = "default", size = "default", className }: {
   );
 }
 
-// Five quiet cells: soft tints and hairlines, nothing dark.
-const PRINCIPLE_STYLE = [
-  { cell: "md:col-span-4 bg-clay min-h-[240px]", Icon: null },
-  { cell: "md:col-span-2 bg-sage", Icon: Wind },
-  { cell: "md:col-span-2 border bg-card", Icon: Users },
-  { cell: "md:col-span-2 bg-sage/60", Icon: Sprout },
-  { cell: "md:col-span-2 border bg-card", Icon: Moon },
-] as const;
-
-const EYEBROW = "text-xs font-medium uppercase tracking-[0.2em] text-gold-ink";
 const H2 = "text-[2.6rem] font-normal leading-[1.05] tracking-[-0.01em] md:text-6xl";
+const LABEL = "font-sans text-[0.95rem] font-medium text-foreground";
+
+// "9h30" -> 570, so the week grid can order its rows by time.
+const minutes = (t: string) => {
+  const [h, m] = t.split("h").map(Number);
+  return h * 60 + (m || 0);
+};
+const TIMES = Array.from(new Set(WEEK.flatMap((d) => d.classes.map((c) => c.time)))).sort(
+  (a, b) => minutes(a) - minutes(b)
+);
 
 export default function HomePage() {
+  const [leadQuote, ...otherQuotes] = TESTIMONIALS;
+  const [leadPrinciple, ...otherPrinciples] = PRINCIPLES;
+
   return (
     <>
       <a
@@ -99,7 +99,7 @@ export default function HomePage() {
 
         {/* Sobre: studio photo with instructor caption */}
         <section id="our-story" className="scroll-mt-24">
-          <div className="container grid items-center gap-16 py-24 md:py-36 lg:grid-cols-2 lg:gap-24">
+          <div className="container grid items-center gap-16 py-24 md:py-32 lg:grid-cols-2 lg:gap-24">
             <Reveal>
               <figure className="mx-auto w-full max-w-[460px]">
                 <div className="relative aspect-square overflow-hidden rounded-2xl bg-clay/70">
@@ -111,21 +111,18 @@ export default function HomePage() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-5 text-center">
-                  {/* Sans on purpose: Cormorant draws a tall, detached circumflex on "ê". */}
-                  <span className="block text-2xl font-light tracking-wide md:text-3xl">{STUDIO.teacher}</span>
-                  <span className="mt-1 block text-xs uppercase tracking-[0.2em] text-muted-foreground">{STUDIO.tagline}</span>
+                <figcaption className="mt-4 text-[0.95rem] text-muted-foreground">
+                  <span className="font-medium text-foreground">{STUDIO.teacher}</span>, que dá todas as aulas
                 </figcaption>
               </figure>
             </Reveal>
 
             <div className="flex flex-col items-start">
               <Reveal>
-                <p className={EYEBROW}>{STUDIO.name}</p>
-                <h2 className={cn("mt-4", H2)}>
+                <h2 className={H2}>
                   Corpo e mente,
                   <br />
-                  ao mesmo ritmo.
+                  ao mesmo ritmo
                 </h2>
               </Reveal>
               <Reveal delay={80} className="mt-8 flex max-w-[56ch] flex-col gap-4 text-lg leading-relaxed text-muted-foreground">
@@ -155,48 +152,43 @@ export default function HomePage() {
 
         {/* Aulas */}
         <section id="aulas" className="scroll-mt-24 bg-card/70">
-          <div className="container py-24 md:py-36">
+          <div className="container py-24 md:py-32">
             <Reveal>
               <h2 className={H2}>Encontra o teu caminho</h2>
             </Reveal>
             <Reveal delay={80}>
               <Tabs defaultValue={PROGRAMS[0].id} className="mt-12">
-                <div className="-mx-5 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
-                  <TabsList aria-label="Escolhe uma aula">
-                    {PROGRAMS.map((p) => (
-                      <TabsTrigger key={p.id} value={p.id}>
-                        {p.title}
-                      </TabsTrigger>
-                    ))}
-                  </TabsList>
-                </div>
+                <TabsList aria-label="Escolhe uma aula" className="w-full sm:w-auto">
+                  {PROGRAMS.map((p) => (
+                    <TabsTrigger key={p.id} value={p.id}>
+                      {p.title}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
                 {PROGRAMS.map((p) => (
                   <TabsContent key={p.id} value={p.id}>
-                    <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
+                    <div className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
                       <Card className="bg-background">
                         <CardHeader>
-                          <CardTitle className="text-4xl md:text-5xl">
+                          <CardTitle className="text-4xl font-normal md:text-5xl">
                             <h3>{p.title}</h3>
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="grid gap-8 sm:grid-cols-2">
                           <div>
-                            <h4 className={EYEBROW}>O que é</h4>
-                            <p className="mt-3 leading-relaxed text-muted-foreground">{p.whatIs}</p>
+                            <h4 className={LABEL}>O que é</h4>
+                            <p className="mt-2 leading-relaxed text-muted-foreground">{p.whatIs}</p>
                           </div>
                           <div>
-                            <h4 className={EYEBROW}>Para quem é</h4>
-                            <p className="mt-3 leading-relaxed text-muted-foreground">{p.forWho}</p>
+                            <h4 className={LABEL}>Para quem é</h4>
+                            <p className="mt-2 leading-relaxed text-muted-foreground">{p.forWho}</p>
                           </div>
                         </CardContent>
                       </Card>
                       <div className="flex flex-col justify-between gap-8 rounded-xl bg-sage p-7 md:p-8">
                         <div>
-                          <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                            <Clock aria-hidden="true" className="size-4 text-primary" strokeWidth={1.25} />
-                            Horário
-                          </p>
-                          <p className="mt-4 font-display text-3xl leading-snug">{p.schedule}</p>
+                          <p className={LABEL}>Horário</p>
+                          <p className="mt-3 font-display text-3xl leading-snug">{p.schedule}</p>
                         </div>
                         <BookButton className="self-start" />
                       </div>
@@ -208,76 +200,116 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Filosofia */}
+        {/* Filosofia: five principles as a numbered list, typography only */}
         <section id="filosofia" className="scroll-mt-24">
-          <div className="container py-24 md:py-36">
+          <div className="container py-24 md:py-32">
             <Reveal className="max-w-2xl">
               <h2 className={H2}>A nossa filosofia</h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 Cinco princípios orientam cada aula e cada pessoa que atravessa a nossa porta.
               </p>
             </Reveal>
-            <ul className="mt-14 grid gap-5 md:grid-cols-6">
-              {PRINCIPLES.map((p, n) => {
-                const s = PRINCIPLE_STYLE[n];
-                const Icon = s.Icon;
-                return (
-                  <li key={p.title} className={cn("relative overflow-hidden rounded-xl", s.cell)}>
-                    <Reveal delay={n * 60} className="flex h-full flex-col justify-end gap-3 p-8 md:p-9">
-                      {Icon ? (
-                        <Icon aria-hidden="true" strokeWidth={1.25} className="mb-auto size-6 text-primary" />
-                      ) : (
-                        <LotusMark className="pointer-events-none absolute -right-4 -top-4 size-28 text-clay-line/60 md:size-52" />
-                      )}
-                      <h3 className={cn("relative mt-10", n === 0 ? "text-4xl md:text-5xl" : "text-3xl")}>{p.title}</h3>
-                      <p className="relative max-w-[44ch] leading-relaxed text-muted-foreground">{p.description}</p>
-                    </Reveal>
-                  </li>
-                );
-              })}
-            </ul>
+            <ol className="mt-16 grid gap-x-16 md:grid-cols-2">
+              <li className="grid grid-cols-[56px_1fr] gap-4 border-t py-10 md:col-span-2 md:grid-cols-[96px_1fr] md:gap-8 md:py-12">
+                <Reveal>
+                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary md:text-6xl">1</span>
+                </Reveal>
+                <Reveal delay={60}>
+                  <h3 className="text-4xl font-normal leading-tight md:text-6xl">{leadPrinciple.title}</h3>
+                  <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">{leadPrinciple.description}</p>
+                </Reveal>
+              </li>
+              {otherPrinciples.map((p, n) => (
+                <li key={p.title} className="grid grid-cols-[56px_1fr] gap-4 border-t py-8 md:py-10">
+                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary">{n + 2}</span>
+                  <Reveal delay={n * 60}>
+                    <h3 className="text-3xl font-normal leading-tight">{p.title}</h3>
+                    <p className="mt-3 max-w-[44ch] leading-relaxed text-muted-foreground">{p.description}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* Horários */}
+        {/* Horários: one week grid, time on the left, days across */}
         <section id="schedule" className="scroll-mt-24 bg-card/70">
-          <div className="container py-24 md:py-36">
+          <div className="container py-24 md:py-32">
             <Reveal className="max-w-2xl">
-              <p className={EYEBROW}>Horários</p>
-              <h2 className={cn("mt-4", H2)}>A semana no estúdio</h2>
+              <h2 className={H2}>A semana no estúdio</h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 Todas as aulas com {STUDIO.teacher}, abertas a todos os níveis. Turmas com no máximo{" "}
                 {STUDIO.maxClassSize} alunos.
               </p>
             </Reveal>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {WEEK.map((d, n) => (
-                <Reveal key={d.day} delay={n * 70}>
-                  <Card className="h-full bg-background">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-3xl">
-                        <h3>{d.day}</h3>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="flex flex-col">
-                        {d.classes.map((c, k) => (
-                          <li key={c.time + c.course}>
-                            {k > 0 && <Separator className="my-3" />}
-                            <div className="flex items-baseline justify-between gap-4">
-                              <span className="font-display text-2xl lining-nums tabular-nums">
-                                {c.time}
-                              </span>
-                              <span className="text-right text-muted-foreground">{c.course}</span>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                </Reveal>
-              ))}
-            </div>
+
+            <Reveal delay={80} className="mt-14">
+              {/* Desktop and tablet: a real timetable */}
+              <div className="hidden rounded-2xl border bg-background p-6 md:block lg:p-8">
+                <table className="w-full table-fixed border-collapse">
+                  <caption className="sr-only">Horário semanal das aulas</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className="w-24 pb-4 text-left text-[0.95rem] font-medium text-muted-foreground">
+                        Hora
+                      </th>
+                      {WEEK.map((d) => (
+                        <th key={d.day} scope="col" className="px-1.5 pb-4 text-left font-display text-3xl font-normal">
+                          {d.day}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {TIMES.map((t) => (
+                      <tr key={t} className="border-t">
+                        <th
+                          scope="row"
+                          className="py-2 pr-4 text-left align-middle text-lg font-normal tabular-nums text-muted-foreground"
+                        >
+                          {t}
+                        </th>
+                        {WEEK.map((d) => {
+                          const c = d.classes.find((x) => x.time === t);
+                          return (
+                            <td key={d.day} className="p-1.5 align-middle">
+                              {c ? (
+                                <span className="flex min-h-14 items-center rounded-lg bg-sage px-4 font-display text-xl">
+                                  {c.course}
+                                </span>
+                              ) : (
+                                <span className="sr-only">Sem aula</span>
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Phones: the same week as one list per day */}
+              <ul className="flex flex-col md:hidden">
+                {WEEK.map((d) => (
+                  <li key={d.day} className="border-t py-6">
+                    <h3 className="text-3xl font-normal">{d.day}</h3>
+                    <ul className="mt-3 flex flex-col gap-2">
+                      {d.classes.map((c) => (
+                        <li
+                          key={c.time + c.course}
+                          className="flex items-center justify-between gap-4 rounded-lg bg-sage px-4 py-3"
+                        >
+                          <span className="font-display text-xl">{c.course}</span>
+                          <span className="tabular-nums text-muted-foreground">{c.time}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <p className="text-muted-foreground">{SCHEDULE_NOTE}</p>
               <BookButton />
@@ -285,48 +317,63 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Testemunhos (template entries in lib/site-content.ts) */}
+        {/* Testemunhos: one large quote, two smaller (template entries in lib/site-content.ts) */}
         <section id="testemunhos" className="scroll-mt-24">
-          <div className="container py-24 md:py-36">
+          <div className="container py-24 md:py-32">
             <Reveal className="max-w-2xl">
-              <p className={EYEBROW}>Testemunhos</p>
-              <h2 className={cn("mt-4", H2)}>O que dizem os alunos</h2>
+              <h2 className={H2}>O que dizem os alunos</h2>
             </Reveal>
-            <ul className="mt-14 grid gap-5 md:grid-cols-3">
-              {TESTIMONIALS.map((t, n) => (
-                <li key={t.name}>
-                  <Reveal delay={n * 60} className="h-full">
-                    <figure className="flex h-full flex-col gap-8 rounded-xl border bg-card p-8">
-                      <Quote aria-hidden="true" strokeWidth={1.25} className="size-6 text-gold" />
-                      <blockquote className="font-display text-2xl leading-snug">{t.quote}</blockquote>
-                      <figcaption className="mt-auto text-sm text-muted-foreground">
-                        <span className="font-medium text-foreground">{t.name}</span> · {t.role}
-                      </figcaption>
-                    </figure>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-14 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+              <Reveal>
+                <figure className="border-t pt-8">
+                  <blockquote className="font-display text-[2rem] leading-[1.2] md:text-5xl md:leading-[1.15]">
+                    “{leadQuote.quote}”
+                  </blockquote>
+                  <figcaption className="mt-8 text-[0.95rem] text-muted-foreground">
+                    <span className="font-medium text-foreground">{leadQuote.name}</span>, {leadQuote.role}
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <ul className="flex flex-col gap-10">
+                {otherQuotes.map((t, n) => (
+                  <li key={t.name}>
+                    <Reveal delay={(n + 1) * 60}>
+                      <figure className="border-t pt-8">
+                        <blockquote className="font-display text-2xl leading-snug">“{t.quote}”</blockquote>
+                        <figcaption className="mt-5 text-[0.95rem] text-muted-foreground">
+                          <span className="font-medium text-foreground">{t.name}</span>, {t.role}
+                        </figcaption>
+                      </figure>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* Convite */}
         <section id="cta" className="scroll-mt-24">
-          <div className="container pb-24 md:pb-36">
+          <div className="container pb-24 md:pb-32">
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl bg-clay/70 px-8 py-16 md:px-16 md:py-24">
-                <Lotus className="pointer-events-none absolute -bottom-16 -right-16 hidden w-[300px] opacity-70 md:block lg:right-10 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2" />
-                <div className="relative max-w-xl">
+              <div className="rounded-2xl bg-primary px-8 py-16 text-primary-foreground md:px-16 md:py-20">
+                <div className="max-w-xl">
                   <h2 className={H2}>Pronta/o para voltares a ti?</h2>
-                  <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                  <p className="mt-6 text-lg leading-relaxed">
                     Não precisas de experiência nem de seres flexível, só de apareceres. Fala connosco por WhatsApp ou
                     Instagram e escolhe a tua aula.
                   </p>
                   <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <BookButton size="lg" />
-                    <p className="text-sm text-muted-foreground">
-                      Turmas pequenas, máximo {STUDIO.maxClassSize} alunos por aula.
-                    </p>
+                    <Button
+                      asChild
+                      size="lg"
+                      className="bg-primary-foreground text-foreground hover:bg-background"
+                    >
+                      <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        Marcar aula
+                      </a>
+                    </Button>
+                    <p className="text-[0.95rem]">Turmas pequenas, máximo {STUDIO.maxClassSize} alunos por aula.</p>
                   </div>
                 </div>
               </div>
@@ -336,7 +383,7 @@ export default function HomePage() {
 
         {/* FAQ */}
         <section id="faq" className="scroll-mt-24">
-          <div className="container grid gap-12 pb-24 md:pb-36 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="container grid gap-12 pb-24 md:pb-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <h2 className={H2}>Perguntas frequentes</h2>
               <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted-foreground">
