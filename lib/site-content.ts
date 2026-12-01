@@ -9,6 +9,8 @@ export const STUDIO = {
   tagline: "Yoga | Pilates | Bem-estar",
   teacher: "Inês",
   maxClassSize: 10,
+  // PLACEHOLDER: address, postal code, WhatsApp and Instagram are template
+  // values. Replace with the client's real details before going live.
   address: "Rua Exemplo, 100",
   locality: "Porto",
   postalCode: "4000-000",
@@ -104,8 +106,6 @@ export const WEEK: { day: string; classes: ScheduleRow[] }[] = [
 ];
 
 export const SCHEDULE_NOTE = "Sexta e sábado: workshops e aulas especiais, anunciados no Instagram.";
-
-export const OFFERINGS = ["Hatha Yoga", "Pilates", "Yoga Kids", "Relaxamento", "Meditação", "Workshops"];
 
 export type Principle = { title: string; description: string };
 

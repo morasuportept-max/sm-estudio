@@ -13,7 +13,6 @@ import Image from "next/image";
 import { Lotus, LotusMark } from "@/components/visuals/Lotus";
 import {
   FAQS,
-  OFFERINGS,
   PRINCIPLES,
   PROGRAMS,
   SCHEDULE_NOTE,
@@ -64,20 +63,17 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="main">
-        {/* Hero */}
-        <section id="hero" className="scroll-mt-24">
-          <div className="container grid items-center gap-12 pb-20 pt-14 md:gap-16 md:pb-32 md:pt-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20 lg:py-36">
-            <div className="flex flex-col items-start">
-              <p className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                <MapPin aria-hidden="true" className="size-3.5 text-gold-ink" strokeWidth={1.5} />
-                {STUDIO.locality}
-              </p>
-              <h1 className="mt-8 text-[clamp(2.9rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.015em]">
+        {/* Hero: text on the calm left, the studio in window light on the right half */}
+        <section id="hero" className="relative scroll-mt-24">
+          <div className="container grid lg:min-h-[calc(100dvh-72px)] lg:grid-cols-2">
+            <div className="flex flex-col items-start justify-center pb-12 pt-12 md:pb-16 md:pt-20 lg:py-24 lg:pr-16">
+              <p className="text-[0.95rem] text-muted-foreground">Yoga e Pilates no {STUDIO.locality}</p>
+              <h1 className="mt-6 text-[clamp(2.75rem,5vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.015em]">
                 Abranda o ritmo.
                 <br />
-                Encontra a tua <em className="text-primary">respiração</em>.
+                Encontra a tua respiração.
               </h1>
-              <p className="mt-8 max-w-[44ch] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
+              <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
                 Yoga, Pilates e relaxamento em turmas pequenas, num estúdio luminoso pensado para desacelerares e
                 cuidares de ti.
               </p>
@@ -88,23 +84,17 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-
-            <Reveal delay={120} className="mx-auto w-full max-w-[200px] md:max-w-[300px] lg:max-w-[360px]">
-              <Lotus className="w-full" />
-            </Reveal>
           </div>
-        </section>
-
-        {/* What happens in the studio: one still line, no motion */}
-        <section aria-label="O que acontece no estúdio" className="border-y border-border/70">
-          <ul className="container flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-7 text-xs uppercase tracking-[0.18em] text-muted-foreground md:gap-x-10 md:text-sm">
-            {OFFERINGS.map((item, n) => (
-              <li key={item} className="flex items-center gap-10">
-                {n > 0 && <span aria-hidden="true" className="hidden size-1 rounded-full bg-gold md:block" />}
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div className="relative aspect-[4/5] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
+            <Image
+              src="/images/estudio-janela.jpg"
+              alt="Sala de yoga com luz da manhã a atravessar as cortinas e tapetes com mantas dobradas no soalho de madeira"
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_65%]"
+            />
+          </div>
         </section>
 
         {/* Sobre: studio photo with instructor caption */}
@@ -366,48 +356,60 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contacto */}
+        {/* Contacto: details beside a photo of a class, map below */}
         <section id="contact" className="scroll-mt-24 border-t bg-card/70">
-          <div className="container grid gap-12 py-24 md:py-36 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <Reveal className="flex flex-col items-start">
-              <p className={EYEBROW}>Contactos</p>
-              <h2 className={cn("mt-4", H2)}>Vem como és.</h2>
-              <ul className="mt-10 flex w-full flex-col gap-6">
-                <li className="flex gap-4">
-                  <MapPin aria-hidden="true" strokeWidth={1.25} className="mt-0.5 size-6 shrink-0 text-primary" />
-                  <div>
-                    <p className="text-lg">
-                      {STUDIO.address}
-                      <br />
-                      {STUDIO.locality} {STUDIO.postalCode}
-                    </p>
-                    <a
-                      href={MAPS_LINK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline decoration-primary/30 underline-offset-[6px] hover:decoration-primary"
-                    >
-                      Ver localização
+          <div className="container py-24 md:py-32">
+            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+              <Reveal className="flex flex-col items-start">
+                <h2 className={H2}>Vem como és</h2>
+                <ul className="mt-10 flex w-full flex-col gap-6">
+                  <li className="flex gap-4">
+                    <MapPin aria-hidden="true" strokeWidth={1.5} className="mt-1 size-5 shrink-0 text-muted-foreground" />
+                    <div>
+                      <p className="text-lg">
+                        {STUDIO.address}
+                        <br />
+                        {STUDIO.locality} {STUDIO.postalCode}
+                      </p>
+                      <a
+                        href={MAPS_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline decoration-primary/30 underline-offset-[6px] hover:decoration-primary"
+                      >
+                        Ver localização
+                      </a>
+                    </div>
+                  </li>
+                  <li className="flex items-center gap-4">
+                    <WhatsappIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+                    <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-primary">
+                      WhatsApp: {STUDIO.whatsappDisplay}
                     </a>
-                  </div>
-                </li>
-                <li className="flex items-center gap-4">
-                  <WhatsappIcon aria-hidden="true" className="size-6 shrink-0 text-primary" />
-                  <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-primary">
-                    WhatsApp: {STUDIO.whatsappDisplay}
-                  </a>
-                </li>
-                <li className="flex items-center gap-4">
-                  <InstagramIcon aria-hidden="true" className="size-6 shrink-0 text-primary" />
-                  <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-primary">
-                    Instagram: {STUDIO.instagramHandle}
-                  </a>
-                </li>
-              </ul>
-              <BookButton size="lg" className="mt-10" />
-            </Reveal>
-            <Reveal delay={100}>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-muted lg:aspect-auto lg:h-full lg:min-h-[440px]">
+                  </li>
+                  <li className="flex items-center gap-4">
+                    <InstagramIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+                    <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-primary">
+                      Instagram: {STUDIO.instagramHandle}
+                    </a>
+                  </li>
+                </ul>
+                <BookButton size="lg" className="mt-10" />
+              </Reveal>
+              <Reveal delay={100}>
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-muted lg:aspect-[5/6]">
+                  <Image
+                    src="/images/estudio-aula.jpg"
+                    alt="Alunas sentadas nos tapetes antes de uma aula, numa sala com luz natural e chão de madeira"
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover object-[50%_60%]"
+                  />
+                </div>
+              </Reveal>
+            </div>
+            <Reveal delay={60}>
+              <div className="relative mt-12 h-[320px] w-full overflow-hidden rounded-2xl border bg-muted md:h-[380px]">
                 <iframe
                   src={MAPS_EMBED}
                   className="absolute inset-0 size-full border-0"
