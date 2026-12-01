@@ -10,7 +10,6 @@ const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "sw
 const display = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500"],
-  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });

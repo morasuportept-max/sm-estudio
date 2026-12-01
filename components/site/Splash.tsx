@@ -42,7 +42,7 @@ export function Splash() {
       <div className="splash-inner flex flex-col items-center text-center">
         <Lotus className="w-36 md:w-44" />
         <p className="mt-8 font-display text-4xl md:text-5xl">{STUDIO.name}</p>
-        <p className="mt-3 text-xs uppercase tracking-[0.22em] text-muted-foreground">{STUDIO.tagline}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{STUDIO.tagline}</p>
       </div>
     </div>
   );

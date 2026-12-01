@@ -20,7 +20,7 @@ const config: Config = {
         foreground: token("foreground"),
         card: { DEFAULT: token("card"), foreground: token("card-foreground") },
         popover: { DEFAULT: token("popover"), foreground: token("popover-foreground") },
-        primary: { DEFAULT: token("primary"), foreground: token("primary-foreground") },
+        primary: { DEFAULT: token("primary"), foreground: token("primary-foreground"), hover: token("primary-hover") },
         secondary: { DEFAULT: token("secondary"), foreground: token("secondary-foreground") },
         muted: { DEFAULT: token("muted"), foreground: token("muted-foreground") },
         accent: { DEFAULT: token("accent"), foreground: token("accent-foreground") },
@@ -28,7 +28,7 @@ const config: Config = {
         border: token("border"),
         input: token("input"),
         ring: token("ring"),
-        // Warm gold, used only as a small accent.
+        // Warm gold, used only by the lotus logo mark.
         gold: { DEFAULT: token("gold"), ink: token("gold-ink") },
         // Soft secondary tones and their thin illustration strokes.
         sage: { DEFAULT: token("sage"), foreground: token("sage-foreground"), line: token("sage-line") },
@@ -40,10 +40,10 @@ const config: Config = {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 6px)",
-        sm: "calc(var(--radius) - 10px)",
-        xl: "calc(var(--radius) + 8px)",
-        "2xl": "calc(var(--radius) + 16px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 6px)",
+        xl: "calc(var(--radius) + 4px)",
+        "2xl": "calc(var(--radius) + 8px)",
       },
       transitionTimingFunction: {
         calm: "cubic-bezier(0.22, 1, 0.36, 1)",

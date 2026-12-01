@@ -64,7 +64,7 @@ const SheetContent = React.forwardRef<
       className={cn(sheetVariants({ side }), className)}
       {...props}
     >
-      <SheetPrimitive.Close className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted disabled:pointer-events-none">
+      <SheetPrimitive.Close className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted disabled:pointer-events-none">
         <X className="size-5" strokeWidth={1.25} />
         <span className="sr-only">Fechar menu</span>
       </SheetPrimitive.Close>

@@ -4,8 +4,8 @@
 
 /*
   Yoga studio palette: calm, light and warm.
-  Linen base, soft sage and clay as quiet secondary tones, warm gold only as
-  a small accent. Light only: the studio should feel like daylight.
+  Linen base, sage as the one accent, clay as a quiet secondary tone.
+  Gold belongs to the lotus logo mark only. Light only: the studio should feel like daylight.
   Values are HSL channels (shadcn/ui convention for Tailwind v3).
 */
 @layer base {
@@ -19,6 +19,7 @@
     --popover-foreground: 48 8% 23%;
     --primary: 98 12% 37%; /* #5C6A54 sage */
     --primary-foreground: 43 47% 97%; /* #FBF9F4 */
+    --primary-hover: 100 13% 32%; /* #4E5C47, 5.9:1 with primary-foreground */
     --secondary: 84 21% 91%; /* #E8ECE2 pale sage */
     --secondary-foreground: 48 8% 23%;
     --muted: 40 29% 92%; /* #F0ECE4 */
@@ -29,10 +30,10 @@
     --destructive-foreground: 43 47% 97%;
     --border: 39 25% 87%; /* #E6E0D5 */
     --input: 38 22% 81%; /* #D9D1C3 */
-    --ring: 42 68% 30%;
+    --ring: 98 12% 37%;
 
-    --gold: 42 64% 53%; /* #D4A73C warm gold, decorative only */
-    --gold-ink: 42 68% 30%; /* #7F6119 gold dark enough for text */
+    --gold: 42 64% 53%; /* #D4A73C warm gold, logo mark only */
+    --gold-ink: 42 68% 30%; /* #7F6119 logo mark on light surfaces */
     --sage: 84 21% 91%; /* #E8ECE2 */
     --sage-foreground: 48 8% 23%;
     --sage-line: 98 14% 63%; /* #9CAD92 illustration strokes */
@@ -40,7 +41,7 @@
     --clay-foreground: 48 8% 23%;
     --clay-line: 27 35% 67%; /* #C8A78C illustration strokes */
 
-    --radius: 1.25rem;
+    --radius: 0.75rem; /* 12px controls; cards 16, panels 20 */
   }
 
   * {
@@ -74,7 +75,7 @@
   }
 
   ::selection {
-    background: hsl(var(--gold) / 0.25);
+    background: hsl(var(--primary) / 0.18);
   }
 }
 

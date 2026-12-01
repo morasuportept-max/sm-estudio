@@ -33,7 +33,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-11 items-center justify-center rounded-full border text-foreground transition-colors hover:border-foreground/30 hover:bg-background"
+                  className="flex size-11 items-center justify-center rounded-lg border text-foreground transition-colors hover:border-foreground/30 hover:bg-background"
                 >
                   <Icon className="size-[18px]" />
                 </a>
@@ -43,16 +43,16 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Rodapé">
-          <h2 className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Navegação</h2>
+          <h2 className="font-sans text-sm font-medium text-muted-foreground">Navegação</h2>
           <ul className="mt-4 flex flex-col">
             <li>
-              <a href="#hero" className="inline-flex min-h-10 items-center hover:text-gold-ink">
+              <a href="#hero" className="inline-flex min-h-10 items-center hover:text-primary">
                 Início
               </a>
             </li>
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="inline-flex min-h-10 items-center hover:text-gold-ink">
+                <a href={l.href} className="inline-flex min-h-10 items-center hover:text-primary">
                   {l.label}
                 </a>
               </li>
@@ -61,17 +61,17 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Contacto</h2>
+          <h2 className="font-sans text-sm font-medium text-muted-foreground">Contacto</h2>
           <address className="mt-4 flex flex-col gap-3 not-italic">
             <span>
               {STUDIO.address}
               <br />
               {STUDIO.locality} {STUDIO.postalCode}
             </span>
-            <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold-ink">
+            <a href={STUDIO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
               WhatsApp: {STUDIO.whatsappDisplay}
             </a>
-            <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold-ink">
+            <a href={STUDIO.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
               Instagram: {STUDIO.instagramHandle}
             </a>
           </address>
