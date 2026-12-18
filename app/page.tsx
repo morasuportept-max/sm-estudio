@@ -11,6 +11,8 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import Image from "next/image";
 import {
   FAQS,
+  PLANS,
+  PLANS_NOTE,
   PRINCIPLES,
   PROGRAMS,
   SCHEDULE_NOTE,
@@ -312,6 +314,42 @@ export default function HomePage() {
 
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <p className="text-muted-foreground">{SCHEDULE_NOTE}</p>
+              <BookButton />
+            </div>
+          </div>
+        </section>
+
+        {/* Preços: plans as typographic rows, not stacked cards (template values in lib/site-content.ts) */}
+        <section id="precos" className="scroll-mt-24">
+          <div className="container py-24 md:py-32">
+            <Reveal className="max-w-2xl">
+              <h2 className={H2}>Preços</h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                Mensalidades simples, sem inscrição nem taxas escondidas. Escolhe o ritmo que consegues manter.
+              </p>
+            </Reveal>
+
+            <ul className="mt-14 flex flex-col">
+              {PLANS.map((plan, n) => (
+                <li key={plan.id} className="border-t">
+                  <Reveal delay={n * 60}>
+                    <div className="flex flex-col gap-4 py-8 md:flex-row md:items-baseline md:gap-10 md:py-10">
+                      <h3 className="text-3xl font-normal leading-tight md:w-[34%] md:shrink-0 md:text-4xl">
+                        {plan.title}
+                      </h3>
+                      <p className="max-w-[46ch] flex-1 leading-relaxed text-muted-foreground">{plan.description}</p>
+                      <p className="flex items-baseline gap-2 md:justify-end">
+                        <span className="font-display text-4xl leading-none text-primary md:text-5xl">{plan.price}</span>
+                        <span className="text-[0.95rem] text-muted-foreground">{plan.period}</span>
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-8">
+              <p className="max-w-[60ch] text-muted-foreground">{PLANS_NOTE}</p>
               <BookButton />
             </div>
           </div>

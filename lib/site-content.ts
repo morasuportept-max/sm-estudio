@@ -25,6 +25,7 @@ export const NAV_LINKS = [
   { label: "Aulas", href: "#aulas" },
   { label: "O Estúdio", href: "#our-story" },
   { label: "Horários", href: "#schedule" },
+  { label: "Preços", href: "#precos" },
   { label: "Contacto", href: "#contact" },
 ];
 
@@ -187,3 +188,40 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Relaxamento",
   },
 ];
+
+export type Plan = {
+  id: string;
+  title: string;
+  price: string;
+  period: string;
+  description: string;
+};
+
+// PLACEHOLDER: template prices. Replace with the client's real plans before
+// going live.
+export const PLANS: Plan[] = [
+  {
+    id: "uma",
+    title: "Uma aula por semana",
+    price: "45 €",
+    period: "por mês",
+    description: "Uma aula fixa à escolha, na modalidade e no horário que te derem jeito.",
+  },
+  {
+    id: "duas",
+    title: "Duas aulas por semana",
+    price: "65 €",
+    period: "por mês",
+    description: "Duas aulas fixas por semana, com liberdade para alternar entre Yoga e Pilates.",
+  },
+  {
+    id: "livre",
+    title: "Aulas sem limite",
+    price: "85 €",
+    period: "por mês",
+    description: "Todas as aulas do horário, mais as sessões de relaxamento ao fim do dia.",
+  },
+];
+
+export const PLANS_NOTE =
+  "Aula avulso 12 €. Yoga Kids 35 € por mês. A primeira aula experimental é gratuita e não há fidelização.";
