@@ -116,16 +116,8 @@ export const PRINCIPLES: Principle[] = [
     description: "Cada aula tem o seu tempo. Praticamos com atenção, sem competição nem comparação.",
   },
   {
-    title: "Respiração primeiro",
-    description: "A respiração guia o movimento. É por aí que o corpo abranda e a mente acalma.",
-  },
-  {
     title: "Turmas pequenas",
     description: `No máximo ${STUDIO.maxClassSize} alunos por aula, para que cada pessoa tenha acompanhamento próximo.`,
-  },
-  {
-    title: "Para todas as idades",
-    description: "Do Yoga Kids às turmas de adultos, há uma prática à medida de cada fase da vida.",
   },
   {
     title: "Descansar também conta",
