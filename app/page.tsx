@@ -52,7 +52,6 @@ const TIMES = Array.from(new Set(WEEK.flatMap((d) => d.classes.map((c) => c.time
 
 export default function HomePage() {
   const [leadQuote, ...otherQuotes] = TESTIMONIALS;
-  const [leadPrinciple, ...otherPrinciples] = PRINCIPLES;
 
   return (
     <>
@@ -202,31 +201,29 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Filosofia: five principles as a numbered list, typography only */}
+        {/* Filosofia: three principles as numbered full-width rows, typography only */}
         <section id="filosofia" className="scroll-mt-24">
           <div className="container py-24 md:py-32">
             <Reveal className="max-w-2xl">
               <h2 className={H2}>A nossa filosofia</h2>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Cinco princípios orientam cada aula e cada pessoa que atravessa a nossa porta.
+                Três princípios orientam cada aula e cada pessoa que atravessa a nossa porta.
               </p>
             </Reveal>
-            <ol className="mt-16 grid gap-x-16 md:grid-cols-2">
-              <li className="grid grid-cols-[56px_1fr] gap-4 border-t py-10 md:col-span-2 md:grid-cols-[96px_1fr] md:gap-8 md:py-12">
-                <Reveal>
-                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary md:text-6xl">1</span>
-                </Reveal>
-                <Reveal delay={60}>
-                  <h3 className="text-4xl font-normal leading-tight md:text-6xl">{leadPrinciple.title}</h3>
-                  <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">{leadPrinciple.description}</p>
-                </Reveal>
-              </li>
-              {otherPrinciples.map((p, n) => (
-                <li key={p.title} className="grid grid-cols-[56px_1fr] gap-4 border-t py-8 md:py-10">
-                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary">{n + 2}</span>
-                  <Reveal delay={n * 60}>
-                    <h3 className="text-3xl font-normal leading-tight">{p.title}</h3>
-                    <p className="mt-3 max-w-[44ch] leading-relaxed text-muted-foreground">{p.description}</p>
+            <ol className="mt-16 flex flex-col">
+              {PRINCIPLES.map((p, n) => (
+                <li
+                  key={p.title}
+                  className="grid grid-cols-[56px_1fr] gap-4 border-t py-10 md:grid-cols-[96px_1fr] md:gap-8 md:py-12"
+                >
+                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary md:text-6xl">
+                    {n + 1}
+                  </span>
+                  <Reveal delay={n * 60} className="md:grid md:grid-cols-[0.9fr_1.1fr] md:items-baseline md:gap-10">
+                    <h3 className="text-4xl font-normal leading-tight md:text-5xl">{p.title}</h3>
+                    <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted-foreground md:mt-0">
+                      {p.description}
+                    </p>
                   </Reveal>
                 </li>
               ))}
