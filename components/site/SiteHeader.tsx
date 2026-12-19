@@ -12,7 +12,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70">
       <div className="container flex h-[72px] items-center justify-between gap-6">
         <a href="#hero" className="flex min-h-11 items-center gap-3 rounded-lg pr-2" aria-label={`${STUDIO.name}, voltar ao início`}>
           <span className="flex size-10 items-center justify-center rounded-full border bg-card text-gold-ink">
@@ -32,7 +32,7 @@ export function SiteHeader() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-lg px-4 text-[0.95rem] text-foreground/75 transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+                  className="inline-flex min-h-11 items-center rounded-lg px-4 text-[0.95rem] text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground"
                 >
                   {l.label}
                 </a>

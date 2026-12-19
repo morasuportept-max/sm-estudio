@@ -38,7 +38,7 @@ export function Splash() {
   }, []);
 
   return (
-    <div ref={ref} aria-hidden="true" className="splash fixed inset-0 z-[60] flex-col items-center justify-center bg-background">
+    <div ref={ref} aria-hidden="true" className="splash fixed inset-0 z-60 flex-col items-center justify-center bg-background">
       <div className="splash-inner flex flex-col items-center text-center">
         <Lotus className="w-36 md:w-44" />
         <p className="mt-8 font-display text-4xl md:text-5xl">{STUDIO.name}</p>

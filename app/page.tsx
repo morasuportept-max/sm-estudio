@@ -38,7 +38,7 @@ function BookButton({ variant = "default", size = "default", className }: {
   );
 }
 
-const H2 = "text-[2.6rem] font-normal leading-[1.05] tracking-[-0.01em] md:text-6xl";
+const H2 = "text-[2.6rem] font-normal leading-[1.05] tracking-[-0.01em] md:text-6xl md:leading-none";
 const LABEL = "font-sans text-[0.95rem] font-medium text-foreground";
 
 // "9h30" -> 570, so the week grid can order its rows by time.
@@ -86,7 +86,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div className="relative aspect-[4/5] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
+          <div className="relative aspect-4/5 w-full sm:aspect-16/10 lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
             <Image
               src="/images/estudio-janela.jpg"
               alt="Sala de yoga com luz da manhã a atravessar as cortinas e tapetes com mantas dobradas no soalho de madeira"
@@ -216,11 +216,11 @@ export default function HomePage() {
                   key={p.title}
                   className="grid grid-cols-[56px_1fr] gap-4 border-t py-10 md:grid-cols-[96px_1fr] md:gap-8 md:py-12"
                 >
-                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary md:text-6xl">
+                  <span aria-hidden="true" className="font-display text-4xl leading-none text-primary md:text-6xl md:leading-none">
                     {n + 1}
                   </span>
                   <Reveal delay={n * 60} className="md:grid md:grid-cols-[0.9fr_1.1fr] md:items-baseline md:gap-10">
-                    <h3 className="text-4xl font-normal leading-tight md:text-5xl">{p.title}</h3>
+                    <h3 className="text-4xl font-normal leading-tight md:text-5xl md:leading-none">{p.title}</h3>
                     <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted-foreground md:mt-0">
                       {p.description}
                     </p>
@@ -331,12 +331,12 @@ export default function HomePage() {
                 <li key={plan.id} className="border-t">
                   <Reveal delay={n * 60}>
                     <div className="flex flex-col gap-4 py-8 md:flex-row md:items-baseline md:gap-10 md:py-10">
-                      <h3 className="text-3xl font-normal leading-tight md:w-[34%] md:shrink-0 md:text-4xl">
+                      <h3 className="text-3xl font-normal leading-tight md:w-[34%] md:shrink-0 md:text-4xl md:leading-10">
                         {plan.title}
                       </h3>
                       <p className="max-w-[46ch] flex-1 leading-relaxed text-muted-foreground">{plan.description}</p>
                       <p className="flex items-baseline gap-2 md:justify-end">
-                        <span className="font-display text-4xl leading-none text-primary md:text-5xl">{plan.price}</span>
+                        <span className="font-display text-4xl leading-none text-primary md:text-5xl md:leading-none">{plan.price}</span>
                         <span className="text-[0.95rem] text-muted-foreground">{plan.period}</span>
                       </p>
                     </div>
@@ -479,7 +479,7 @@ export default function HomePage() {
                 <BookButton size="lg" className="mt-10" />
               </Reveal>
               <Reveal delay={100}>
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-muted lg:aspect-[5/6]">
+                <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-muted lg:aspect-5/6">
                   <Image
                     src="/images/estudio-aula.jpg"
                     alt="Alunas sentadas nos tapetes antes de uma aula, numa sala com luz natural e chão de madeira"
