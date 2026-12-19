@@ -78,8 +78,16 @@ export function SiteFooter() {
         </div>
       </div>
       <Separator />
-      <div className="container py-6 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} {STUDIO.name}. Todos os direitos reservados.
+      <div className="container flex flex-wrap items-center gap-x-4 py-6 text-sm text-muted-foreground">
+        <span>© {new Date().getFullYear()} {STUDIO.name}. Todos os direitos reservados.</span>
+        <a
+          href="https://www.livroreclamacoes.pt"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-10 items-center hover:text-primary"
+        >
+          Livro de Reclamações
+        </a>
       </div>
     </footer>
   );
